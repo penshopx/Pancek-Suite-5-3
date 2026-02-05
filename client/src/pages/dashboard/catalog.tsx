@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
+import { Link, useSearch } from "wouter";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -116,11 +116,24 @@ function getCategoryIcon(iconName: string) {
 }
 
 export default function Catalog() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const searchParams = useSearch();
+  const urlParams = new URLSearchParams(searchParams);
+  const initialSearch = urlParams.get("search") || "";
+  const initialIndustry = urlParams.get("industry") || "all";
+  
+  const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [selectedDomain, setSelectedDomain] = useState<string>("all");
-  const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
+  const [selectedIndustry, setSelectedIndustry] = useState<string>(initialIndustry);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [activeCategory, setActiveCategory] = useState<string>("mini-apps");
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    const search = params.get("search");
+    const industry = params.get("industry");
+    if (search) setSearchTerm(search);
+    if (industry) setSelectedIndustry(industry);
+  }, [searchParams]);
 
   const filteredApps = miniAppInstances.filter((app) => {
     const matchesSearch =

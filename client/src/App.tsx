@@ -23,6 +23,8 @@ import SiapDokumen from "@/pages/dashboard/siap-dokumen";
 import SiapInternalAudit from "@/pages/dashboard/siap-internal-audit";
 import SiapEksternalAudit from "@/pages/dashboard/siap-eksternal-audit";
 import SiapSurveillance from "@/pages/dashboard/siap-surveillance";
+import IndustriesPage from "@/pages/dashboard/industries";
+import MatrixPage from "@/pages/dashboard/matrix";
 
 function WithDashboardLayout({ children }: { children: React.ReactNode }) {
   return <DashboardLayout>{children}</DashboardLayout>;
@@ -110,6 +112,16 @@ function Router() {
       <Route path="/dashboard/siap-surveillance">
         <WithDashboardLayout>
           <SiapSurveillance />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/industries">
+        <WithDashboardLayout>
+          <IndustriesPage />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/matrix">
+        <WithDashboardLayout>
+          <MatrixPage />
         </WithDashboardLayout>
       </Route>
       <Route component={NotFound} />

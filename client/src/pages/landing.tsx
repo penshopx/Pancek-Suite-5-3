@@ -4,190 +4,85 @@ import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Link } from "wouter";
 import {
-  Shield,
-  FileCheck,
-  Gift,
-  Users,
-  FolderLock,
-  CheckSquare,
-  LayoutGrid,
-  Brain,
-  FileSignature,
-  BarChart3,
-  Check,
+  Sparkles,
+  Search,
   ArrowRight,
-  Zap,
-  Award,
-  FileText,
   ChevronRight,
+  Building2,
+  Scale,
+  FileCheck,
+  Award,
+  Briefcase,
+  Settings,
+  Shield,
+  Zap,
+  Heart,
+  Store,
+  Landmark,
+  GraduationCap,
+  Wrench,
+  Factory,
+  BarChart3,
+  Megaphone,
+  Hammer,
+  MessageSquare,
+  BookOpen,
+  Grid3X3,
+  Target,
+  Check,
+  Users,
 } from "lucide-react";
+import { domains, industries, productCategories, businessPhases, miniAppInstances, builderClusters } from "@shared/schema";
 
-const smapApps = [
-  {
-    icon: Shield,
-    title: "Risk Register SMAP",
-    description: "Identifikasi dan kelola risiko penyuapan dengan scoring otomatis berdasarkan likelihood dan impact",
-  },
-  {
-    icon: FileCheck,
-    title: "COI Declaration",
-    description: "Deklarasi benturan kepentingan digital dengan tracking approval untuk transparansi maksimal",
-  },
-  {
-    icon: Gift,
-    title: "Gratifikasi Log",
-    description: "Pencatatan penerimaan/pemberian hadiah dengan threshold otomatis dan alur persetujuan",
-  },
-  {
-    icon: Users,
-    title: "Third Party Due Diligence",
-    description: "Screening vendor dan mitra dengan skor risiko multi-dimensi dan flag otomatis",
-  },
-  {
-    icon: FolderLock,
-    title: "SMAP Evidence Vault",
-    description: "Penyimpanan bukti SMAP terstruktur dengan tagging per klausul ISO 37001",
-  },
-];
+const domainIcons: Record<string, any> = {
+  legalitas: Scale,
+  perijinan: FileCheck,
+  sertifikasi: Award,
+  tender: Briefcase,
+  operasional: Settings,
+};
 
-const pancekApps = [
-  {
-    letter: "P",
-    title: "Pencegahan",
-    subtitle: "Pre-Decision Checklist",
-    description: "Stop & Check 60 detik sebelum keputusan berisiko dengan 5 pertanyaan kunci",
-    icon: CheckSquare,
-  },
-  {
-    letter: "A",
-    title: "Akuntabilitas",
-    subtitle: "RACI Tracker",
-    description: "Pemetaan tanggung jawab per tugas dengan matriks RACI yang jelas",
-    icon: LayoutGrid,
-  },
-  {
-    letter: "N",
-    title: "Nilai Etika",
-    subtitle: "Ethical Simulator",
-    description: "Simulasi skenario dilema etika dengan feedback langsung untuk pembelajaran",
-    icon: Brain,
-  },
-  {
-    letter: "C",
-    title: "Kepatuhan",
-    subtitle: "Policy Acknowledgement",
-    description: "Bukti pembacaan dan pemahaman kebijakan dengan tanda tangan digital",
-    icon: FileSignature,
-  },
-  {
-    letter: "K",
-    title: "Keberlanjutan",
-    subtitle: "PANCEK Scorecard",
-    description: "Assessment maturity level 6 dimensi PANCEK dengan perhitungan otomatis",
-    icon: BarChart3,
-  },
-];
+const industryIcons: Record<string, any> = {
+  Shield, Building2, Zap, Heart, Store, Landmark, GraduationCap, Wrench, Factory
+};
 
-const benefits = [
-  {
-    icon: Award,
-    title: "Siap Sertifikasi SBU",
-    description: "Persiapkan perusahaan Anda untuk memenuhi persyaratan Sertifikasi Badan Usaha",
-  },
-  {
-    icon: FileText,
-    title: "Kesiapan Tender",
-    description: "Tingkatkan peluang menang tender dengan dokumentasi SMAP yang lengkap",
-  },
-  {
-    icon: Zap,
-    title: "Uji Kompetensi",
-    description: "Dokumentasi terstruktur untuk memenuhi standar uji kompetensi profesional",
-  },
-];
+const categoryIcons: Record<string, any> = {
+  Sparkles, Hammer, GraduationCap, MessageSquare, BarChart3: BarChart3, BookOpen
+};
 
-const pricingPlans = [
-  {
-    name: "Starter",
-    description: "Untuk tim kecil yang baru memulai SMAP & PANCEK",
-    price: "Gratis",
-    period: "selamanya",
-    features: [
-      "4 Mini Apps dasar",
-      "Risk Register (max 10 risiko)",
-      "Pre-Decision Checklist",
-      "1 pengguna",
-      "Export PDF",
-      "Dashboard dasar",
-    ],
-    cta: "Mulai Gratis",
-    popular: false,
-  },
-  {
-    name: "Professional",
-    description: "Untuk perusahaan yang serius menerapkan SMAP & PANCEK",
-    price: "Rp 499.000",
-    period: "/bulan",
-    features: [
-      "Semua 10 Mini Apps",
-      "5 SMAP Apps unlimited",
-      "5 PANCEK Apps unlimited",
-      "PANCEK Scorecard & Maturity",
-      "Ethical Simulator",
-      "10 pengguna",
-      "Export PDF & Excel",
-      "Gap Analysis Report",
-      "Priority Support",
-    ],
-    cta: "Coba 14 Hari Gratis",
-    popular: true,
-  },
-  {
-    name: "Enterprise",
-    description: "Untuk organisasi besar dengan kebutuhan khusus",
-    price: "Custom",
-    period: "hubungi kami",
-    features: [
-      "Semua fitur Professional",
-      "Pengguna unlimited",
-      "Custom integration",
-      "API access",
-      "Audit trail lengkap",
-      "Multi-cabang support",
-      "Dedicated support",
-      "Training & onboarding",
-      "SLA guarantee",
-    ],
-    cta: "Hubungi Sales",
-    popular: false,
-  },
-];
+const phaseIcons: Record<string, any> = {
+  Wrench, Settings, Factory, BarChart3, Megaphone
+};
+
+const totalBuilders = builderClusters.reduce((acc, c) => acc + c.count, 0);
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="sticky top-0 z-50 glass border-b">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-              <Shield className="w-5 h-5 text-primary-foreground" />
+              <Sparkles className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-lg">SMAP & PANCEK</span>
+            <span className="font-semibold text-lg">Mini Apps Platform</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-features">
-              Fitur
+            <a href="#domains" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-domains">
+              Domain
             </a>
-            <a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-pricing">
-              Harga
+            <a href="#industries" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-industries">
+              Industri
+            </a>
+            <a href="#products" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-products">
+              Produk
             </a>
           </nav>
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Link href="/dashboard">
               <Button data-testid="button-dashboard">
-                Masuk Dashboard
+                Jelajahi Platform
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </Link>
@@ -195,200 +90,145 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-32">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-cyan-500/5" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-violet-500/5" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-3xl opacity-30" />
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
             <Badge variant="secondary" className="mb-6" data-testid="badge-hero">
-              <Shield className="w-3 h-3 mr-1" />
-              ISO 37001 + PANCEK Framework
+              <Target className="w-3 h-3 mr-1" />
+              5 Domain × 50 Industri × 6 Kategori Produk
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-              <span className="gradient-text">SMAP & PANCEK</span>{" "}
-              <span className="text-foreground">untuk Perusahaan Indonesia</span>
+              <span className="gradient-text">Mini Apps</span>{" "}
+              <span className="text-foreground">untuk Setiap Profesi & Industri</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              10 Mini Apps untuk menerapkan Sistem Manajemen Anti Penyuapan (ISO 37001) dan framework PANCEK. 
-              Lebih patuh, berkualitas, dan berkelanjutan.
+            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+              Platform digital dengan <span className="font-semibold text-foreground">1,500+ produk potensial</span> untuk 
+              memecahkan masalah spesifik pada fase teknis, operasional, dan produksi di berbagai industri Indonesia.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-              <Link href="/dashboard">
-                <Button size="lg" className="w-full sm:w-auto" data-testid="button-hero-start">
-                  Mulai Gratis
-                  <ArrowRight className="w-4 h-4 ml-2" />
+              <Link href="/dashboard/catalog">
+                <Button size="lg" className="w-full sm:w-auto" data-testid="button-hero-explore">
+                  <Search className="w-4 h-4 mr-2" />
+                  Cari Mini Apps
                 </Button>
               </Link>
-              <a href="#features">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="button-hero-features">
-                  Lihat 10 Mini Apps
+              <Link href="/dashboard/industries">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="button-hero-industries">
+                  Jelajahi Industri
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>
-              </a>
+              </Link>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Gratis selamanya untuk tim kecil. Tanpa kartu kredit.
-            </p>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Grid3X3 className="w-4 h-4 text-primary" />
+                <span><strong className="text-foreground">{miniAppInstances.length}</strong> Mini Apps</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Hammer className="w-4 h-4 text-violet-500" />
+                <span><strong className="text-foreground">{totalBuilders}</strong> Builders</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-blue-500" />
+                <span><strong className="text-foreground">{industries.length}</strong> Industri</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
       <section className="py-16 border-y bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
-              <div key={index} className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <benefit.icon className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-1">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                </div>
-              </div>
-            ))}
+          <div className="text-center mb-8">
+            <h2 className="text-xl font-semibold mb-2">Orientasi Pemecahan Masalah</h2>
+            <p className="text-muted-foreground">Mini Apps untuk setiap fase bisnis Anda</p>
           </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section id="features" className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              10 Mini Apps dalam Satu Ekosistem
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Kelola semua aspek SMAP dan PANCEK dari satu platform terintegrasi
-            </p>
-          </div>
-
-          {/* SMAP Apps */}
-          <div className="mb-16">
-            <div className="flex items-center gap-3 mb-8">
-              <Badge className="bg-primary text-primary-foreground">SMAP</Badge>
-              <h3 className="text-xl font-semibold">Sistem Manajemen Anti Penyuapan (ISO 37001)</h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {smapApps.map((app, index) => (
-                <Card key={index} className="hover-elevate transition-all duration-200" data-testid={`card-smap-${index}`}>
-                  <CardHeader className="pb-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                      <app.icon className="w-5 h-5 text-primary" />
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
+            {businessPhases.map((phase) => {
+              const Icon = phaseIcons[phase.icon] || Wrench;
+              return (
+                <Card key={phase.id} className="text-center hover-elevate" data-testid={`card-phase-${phase.id}`}>
+                  <CardContent className="p-4">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
+                      <Icon className="w-5 h-5 text-primary" />
                     </div>
-                    <CardTitle className="text-lg">{app.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm">{app.description}</CardDescription>
+                    <p className="font-medium text-sm">{phase.name}</p>
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{phase.description}</p>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* PANCEK Apps */}
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">PANCEK</Badge>
-              <h3 className="text-xl font-semibold">Framework Kepatuhan Berkelanjutan</h3>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pancekApps.map((app, index) => (
-                <Card key={index} className="hover-elevate transition-all duration-200" data-testid={`card-pancek-${index}`}>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center font-bold text-emerald-600 dark:text-emerald-400">
-                        {app.letter}
-                      </div>
-                      <div>
-                        <p className="text-xs text-muted-foreground">{app.title}</p>
-                        <CardTitle className="text-lg">{app.subtitle}</CardTitle>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm">{app.description}</CardDescription>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section id="pricing" className="py-20 bg-muted/30">
+      <section id="domains" className="py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Harga yang Terjangkau
+              5 Domain Utama
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Pilih paket yang sesuai dengan kebutuhan perusahaan Anda
+              Setiap industri memiliki kebutuhan di 5 domain ini
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {pricingPlans.map((plan, index) => (
-              <Card 
-                key={index} 
-                className={`relative ${plan.popular ? 'border-primary shadow-lg scale-105' : ''}`}
-                data-testid={`card-pricing-${index}`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <Badge className="bg-primary text-primary-foreground">Paling Populer</Badge>
-                  </div>
-                )}
-                <CardHeader className="text-center pb-2">
-                  <CardTitle className="text-xl">{plan.name}</CardTitle>
-                  <CardDescription className="text-sm">{plan.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="text-center">
-                  <div className="my-6">
-                    <span className="text-4xl font-bold">{plan.price}</span>
-                    <span className="text-muted-foreground ml-1">{plan.period}</span>
-                  </div>
-                  <ul className="space-y-3 text-left mb-8">
-                    {plan.features.map((feature, fIndex) => (
-                      <li key={fIndex} className="flex items-start gap-2 text-sm">
-                        <Check className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/dashboard">
-                    <Button 
-                      className="w-full" 
-                      variant={plan.popular ? "default" : "outline"}
-                      data-testid={`button-pricing-${index}`}
-                    >
-                      {plan.cta}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {domains.map((domain) => {
+              const Icon = domainIcons[domain.id] || Settings;
+              const appsCount = miniAppInstances.filter(a => a.domainId === domain.id).length;
+              return (
+                <Card key={domain.id} className="hover-elevate" data-testid={`card-domain-${domain.id}`}>
+                  <CardHeader className="pb-2 text-center">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                      <Icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <CardTitle className="text-lg">{domain.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <CardDescription className="text-sm mb-3">{domain.description}</CardDescription>
+                    <Badge variant="secondary">{appsCount} apps</Badge>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20">
+      <section id="industries" className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Siap Memulai Perjalanan SMAP & PANCEK?
+              50 Industri Target
             </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Bergabung dengan ratusan perusahaan Indonesia yang telah menggunakan platform kami 
-              untuk kepatuhan anti penyuapan yang berkelanjutan.
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Mini Apps mandiri untuk pemecahan masalah spesifik di setiap industri
             </p>
-            <Link href="/dashboard">
-              <Button size="lg" data-testid="button-cta-start">
-                Daftar Gratis Sekarang
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">
+            {industries.slice(0, 20).map((industry) => {
+              const Icon = industryIcons[industry.icon] || Shield;
+              const hasApps = miniAppInstances.some(a => a.industryId === industry.id && a.status === "active");
+              return (
+                <Link key={industry.id} href={`/dashboard/catalog?industry=${industry.id}`}>
+                  <Card className={`hover-elevate cursor-pointer ${!hasApps ? "opacity-60" : ""}`} data-testid={`card-industry-${industry.id}`}>
+                    <CardContent className="p-4 text-center">
+                      <Icon className="w-6 h-6 mx-auto mb-2 text-primary" />
+                      <p className="font-medium text-sm">{industry.name}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{industry.ministry}</p>
+                      {hasApps && <Badge variant="secondary" className="mt-2 text-xs">Tersedia</Badge>}
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="text-center">
+            <Link href="/dashboard/industries">
+              <Button variant="outline" data-testid="button-all-industries">
+                Lihat Semua {industries.length} Industri
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
@@ -396,18 +236,148 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
+      <section id="products" className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              6 Kategori Produk Digital
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Berbagai jenis produk untuk berbagai kebutuhan
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {productCategories.map((cat) => {
+              const Icon = categoryIcons[cat.icon] || Sparkles;
+              const count = cat.id === "mini-apps" ? miniAppInstances.length : 
+                           cat.id === "builders" ? totalBuilders : 0;
+              return (
+                <Link key={cat.id} href="/dashboard/catalog">
+                  <Card className={`hover-elevate cursor-pointer text-center ${count === 0 ? "opacity-60" : ""}`} data-testid={`card-product-${cat.id}`}>
+                    <CardContent className="p-4">
+                      <div className={`w-12 h-12 rounded-xl ${cat.color}/10 flex items-center justify-center mx-auto mb-3`}>
+                        <Icon className={`w-6 h-6 ${cat.color.replace("bg-", "text-")}`} />
+                      </div>
+                      <p className="font-medium">{cat.name}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{count > 0 ? `${count} produk` : "Coming Soon"}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="mb-4">Sample Implementasi</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Industri Manajemen ISO
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Contoh mini apps untuk industri Manajemen ISO (SMAP & PANCEK)
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="hover-elevate">
+              <CardHeader>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Award className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <Badge>SMAP</Badge>
+                    <CardTitle className="text-lg mt-1">Sertifikasi ISO 37001</CardTitle>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {["Risk Register", "COI Declaration", "Gratifikasi Log", "Third Party DD", "Evidence Vault"].map((app) => (
+                    <li key={app} className="flex items-center gap-2 text-sm">
+                      <Check className="w-4 h-4 text-emerald-500" />
+                      <span>{app}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+            <Card className="hover-elevate">
+              <CardHeader>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                    <Settings className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <Badge variant="secondary">PANCEK</Badge>
+                    <CardTitle className="text-lg mt-1">Operasional Kepatuhan</CardTitle>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {["Pre-Decision Checklist", "RACI Tracker", "Ethical Simulator", "Policy Acknowledgement", "PANCEK Scorecard"].map((app) => (
+                    <li key={app} className="flex items-center gap-2 text-sm">
+                      <Check className="w-4 h-4 text-emerald-500" />
+                      <span>{app}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="text-center mt-8">
+            <Link href="/dashboard">
+              <Button data-testid="button-try-sample">
+                Coba Sample Apps
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Temukan Mini Apps untuk Industri Anda
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Platform rujukan untuk profesi, usaha, dan industri Indonesia dalam menemukan 
+              solusi digital yang tepat untuk memecahkan masalah spesifik.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/dashboard/catalog">
+                <Button size="lg" data-testid="button-cta-catalog">
+                  <Search className="w-4 h-4 mr-2" />
+                  Jelajahi Katalog
+                </Button>
+              </Link>
+              <Link href="/dashboard/industries">
+                <Button size="lg" variant="outline" data-testid="button-cta-industries">
+                  <Building2 className="w-4 h-4 mr-2" />
+                  Pilih Industri Anda
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer className="py-8 border-t">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                <Shield className="w-4 h-4 text-primary-foreground" />
+                <Sparkles className="w-4 h-4 text-primary-foreground" />
               </div>
-              <span className="text-sm font-medium">SMAP & PANCEK Suite</span>
+              <span className="text-sm font-medium">Mini Apps Platform</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              2024 SMAP & PANCEK Suite. Platform kepatuhan untuk Indonesia.
+              2024 Mini Apps Platform. Solusi digital untuk Indonesia.
             </p>
           </div>
         </div>

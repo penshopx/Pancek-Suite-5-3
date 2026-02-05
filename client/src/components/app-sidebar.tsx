@@ -45,7 +45,9 @@ import {
 
 const mainItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Katalog Mini Apps", url: "/dashboard/catalog", icon: Grid3X3 },
+  { title: "Katalog Produk", url: "/dashboard/catalog", icon: Grid3X3 },
+  { title: "Jelajahi Industri", url: "/dashboard/industries", icon: Building2 },
+  { title: "Matriks Produk", url: "/dashboard/matrix", icon: LayoutGrid },
 ];
 
 const domainItems = [
