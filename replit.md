@@ -1,30 +1,56 @@
-# SMAP & PANCEK Suite
+# Mini Apps Platform
 
 ## Overview
 
-This is an Indonesian Anti-Bribery Management System (Sistem Manajemen Anti Penyuapan) built for ISO 37001 compliance. The application provides 14 integrated mini-apps:
+Platform generik untuk Mini Apps yang dapat diterapkan untuk **5 Domain x 50 Industri/Profesi**. SMAP dan PANCEK adalah sample implementasi untuk industri Manajemen ISO.
 
-### SMAP Apps (5):
-1. **Risk Register** - Identifikasi dan kelola risiko penyuapan dengan kalkulasi otomatis
-2. **COI Declaration** - Deklarasi benturan kepentingan digital dengan workflow approval
-3. **Gratifikasi Log** - Pencatatan penerimaan/pemberian hadiah
-4. **Third Party Due Diligence** - Screening vendor dan mitra bisnis dengan scoring
-5. **Evidence Vault** - Penyimpanan bukti per klausul ISO 37001
+### Arsitektur Matriks
 
-### PANCEK Framework Apps (5):
-1. **Pre-Decision Checklist** - 5 pertanyaan kunci sebelum keputusan berisiko
-2. **RACI Tracker** - Pemetaan tanggung jawab dengan matriks RACI
-3. **Ethical Simulator** - Simulasi skenario dilema etika dengan feedback
-4. **Policy Acknowledgement** - Tanda tangan digital untuk kebijakan
-5. **PANCEK Scorecard** - Assessment maturity level 6 dimensi PANCEK
+```
+                        DOMAIN (5 Kolom)
+           ┌──────────┬──────────┬────────────┬────────┬─────────────┐
+           │Legalitas │Perijinan │Sertifikasi │ Tender │ Operasional │
+───────────┼──────────┼──────────┼────────────┼────────┼─────────────┤
+ManajemenISO│    -     │    -     │   SMAP     │   -    │   PANCEK    │
+Konstruksi │  (soon)  │  (soon)  │  (soon)    │ (soon) │   (soon)    │
+Kesehatan  │  (soon)  │  (soon)  │  (soon)    │ (soon) │   (soon)    │
+... (50 Industri berdasarkan Kementerian)
+```
 
-### Siap Audit SMAP Apps (4):
-1. **Siap Dokumen SMAP** - Checklist dan tracking kelengkapan dokumen ISO 37001 per klausul
-2. **Siap Internal Audit SMAP** - Persiapan dan tracking audit internal dengan temuan dan tindakan korektif
-3. **Siap Eksternal Audit/Sertifikasi SMAP** - Persiapan audit sertifikasi Stage 1 & Stage 2 dengan checklist lengkap
-4. **Siap Surveillance/Perpanjang Sertifikat SMAP** - Tracking surveillance audit dan timeline perpanjangan sertifikat
+### 5 Domain Utama
+1. **Legalitas** - Dokumen legal dan badan usaha
+2. **Perijinan** - Izin operasional dan usaha
+3. **Sertifikasi** - Sertifikasi sistem dan kompetensi
+4. **Tender** - Pengadaan dan lelang
+5. **Operasional** - Operasional dan produksi harian
 
-The system serves Indonesian companies implementing anti-bribery compliance frameworks, with all user-facing content in Bahasa Indonesia.
+### Sample Industri (~50 target, 20 terdaftar)
+- Manajemen ISO, Konstruksi, Ketenagalistrikan, Migas, Pertambangan
+- Kesehatan, UMKM, Perbankan, Pendidikan, Pariwisata
+- Pertanian, Perikanan, Perhubungan, Telekomunikasi, Manufaktur
+- Lingkungan, Ketenagakerjaan, Hukum, Keuangan, Perdagangan
+
+### Mini App Templates (7 jenis)
+1. **Risk Register** - Identifikasi dan kelola risiko dengan matriks
+2. **Checklist & Readiness** - Tracking kesiapan dengan checklist terstruktur
+3. **Document Tracker** - Kelola dokumen dengan tracking versi dan expiry
+4. **Assessment & Scoring** - Penilaian dengan scoring multidimensi
+5. **Declaration & Approval** - Deklarasi dengan workflow approval
+6. **Evidence Vault** - Penyimpanan bukti terstruktur per kategori
+7. **Simulator & Training** - Simulasi skenario untuk pelatihan
+
+### Mini Apps Aktif - Industri Manajemen ISO (14 apps)
+
+**Sertifikasi - SMAP:**
+- Risk Register SMAP, COI Declaration, Gratifikasi Log
+- Third Party Due Diligence, Evidence Vault
+- Siap Dokumen, Siap Internal Audit, Siap Eksternal, Siap Surveillance
+
+**Operasional - PANCEK:**
+- Pre-Decision Checklist, RACI Tracker, Ethical Simulator
+- Policy Acknowledgement, PANCEK Scorecard
+
+The system serves Indonesian companies across all industries, with all user-facing content in Bahasa Indonesia.
 
 ## Recent Changes (February 2026)
 - Added 4 new Siap Audit SMAP modules for audit readiness tracking

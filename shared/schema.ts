@@ -1,5 +1,381 @@
 import { z } from "zod";
 
+// ============ PLATFORM GENERIK ============
+
+// Domain - 5 Domain Utama
+export const domains = [
+  { id: "legalitas", name: "Legalitas", description: "Dokumen legal dan badan usaha", icon: "Scale" },
+  { id: "perijinan", name: "Perijinan", description: "Izin operasional dan usaha", icon: "FileCheck" },
+  { id: "sertifikasi", name: "Sertifikasi", description: "Sertifikasi sistem dan kompetensi", icon: "Award" },
+  { id: "tender", name: "Tender", description: "Pengadaan dan lelang", icon: "Briefcase" },
+  { id: "operasional", name: "Operasional", description: "Operasional dan produksi harian", icon: "Settings" },
+] as const;
+
+export type DomainId = typeof domains[number]["id"];
+
+// Industri/Profesi - Sample dari ~50 industri
+export const industries = [
+  { id: "manajemen-iso", name: "Manajemen ISO", ministry: "Kementerian Perindustrian", icon: "Shield" },
+  { id: "konstruksi", name: "Konstruksi", ministry: "Kementerian PUPR", icon: "Building2" },
+  { id: "ketenagalistrikan", name: "Ketenagalistrikan", ministry: "Kementerian ESDM", icon: "Zap" },
+  { id: "migas", name: "Minyak dan Gas", ministry: "Kementerian ESDM", icon: "Fuel" },
+  { id: "pertambangan", name: "Pertambangan", ministry: "Kementerian ESDM", icon: "Mountain" },
+  { id: "kesehatan", name: "Kesehatan", ministry: "Kementerian Kesehatan", icon: "Heart" },
+  { id: "umkm", name: "UMKM", ministry: "Kementerian Koperasi & UKM", icon: "Store" },
+  { id: "perbankan", name: "Perbankan", ministry: "OJK", icon: "Landmark" },
+  { id: "pendidikan", name: "Pendidikan", ministry: "Kementerian Pendidikan", icon: "GraduationCap" },
+  { id: "pariwisata", name: "Pariwisata", ministry: "Kementerian Pariwisata", icon: "Plane" },
+  { id: "pertanian", name: "Pertanian", ministry: "Kementerian Pertanian", icon: "Leaf" },
+  { id: "perikanan", name: "Perikanan", ministry: "Kementerian KKP", icon: "Fish" },
+  { id: "perhubungan", name: "Perhubungan", ministry: "Kementerian Perhubungan", icon: "Truck" },
+  { id: "telekomunikasi", name: "Telekomunikasi", ministry: "Kementerian Kominfo", icon: "Wifi" },
+  { id: "manufaktur", name: "Manufaktur", ministry: "Kementerian Perindustrian", icon: "Factory" },
+  { id: "lingkungan", name: "Lingkungan Hidup", ministry: "Kementerian LHK", icon: "TreePine" },
+  { id: "ketenagakerjaan", name: "Ketenagakerjaan", ministry: "Kementerian Ketenagakerjaan", icon: "Users" },
+  { id: "hukum", name: "Hukum & Legal", ministry: "Kementerian Hukum & HAM", icon: "Gavel" },
+  { id: "keuangan", name: "Keuangan", ministry: "Kementerian Keuangan", icon: "Coins" },
+  { id: "perdagangan", name: "Perdagangan", ministry: "Kementerian Perdagangan", icon: "ShoppingCart" },
+] as const;
+
+export type IndustryId = typeof industries[number]["id"];
+
+// Mini App Template - Blueprint generik yang bisa dipakai ulang
+export interface MiniAppTemplate {
+  id: string;
+  name: string;
+  description: string;
+  category: "register" | "checklist" | "assessment" | "tracker" | "vault" | "simulator" | "declaration";
+  icon: string;
+  features: string[];
+  applicableDomains: DomainId[];
+  applicableIndustries: IndustryId[] | "all";
+}
+
+// Mini App Instance - Implementasi spesifik dari template
+export interface MiniAppInstance {
+  id: string;
+  templateId: string;
+  name: string;
+  description: string;
+  industryId: IndustryId;
+  domainId: DomainId;
+  icon: string;
+  route: string;
+  status: "active" | "coming-soon" | "beta";
+  tags: string[];
+}
+
+// Catalog of Mini App Templates
+export const miniAppTemplates: MiniAppTemplate[] = [
+  {
+    id: "risk-register",
+    name: "Risk Register",
+    description: "Identifikasi dan kelola risiko dengan matriks likelihood x impact",
+    category: "register",
+    icon: "AlertTriangle",
+    features: ["Matriks risiko", "Kalkulasi otomatis", "Tracking mitigasi"],
+    applicableDomains: ["sertifikasi", "operasional"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "checklist",
+    name: "Checklist & Readiness",
+    description: "Tracking kesiapan dengan checklist terstruktur",
+    category: "checklist",
+    icon: "CheckSquare",
+    features: ["Progress tracking", "Evidence upload", "Status per item"],
+    applicableDomains: ["legalitas", "perijinan", "sertifikasi", "tender", "operasional"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "document-tracker",
+    name: "Document Tracker",
+    description: "Kelola dokumen dengan tracking versi dan expiry",
+    category: "tracker",
+    icon: "FileText",
+    features: ["Version control", "Expiry reminder", "Owner assignment"],
+    applicableDomains: ["legalitas", "perijinan", "sertifikasi"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "assessment",
+    name: "Assessment & Scoring",
+    description: "Penilaian dengan scoring multidimensi",
+    category: "assessment",
+    icon: "ClipboardCheck",
+    features: ["Multi-dimensi", "Visualisasi radar", "Rekomendasi"],
+    applicableDomains: ["sertifikasi", "tender", "operasional"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "declaration",
+    name: "Declaration & Approval",
+    description: "Deklarasi dengan workflow approval",
+    category: "declaration",
+    icon: "FileSignature",
+    features: ["Digital signature", "Approval workflow", "Audit trail"],
+    applicableDomains: ["legalitas", "sertifikasi", "operasional"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "evidence-vault",
+    name: "Evidence Vault",
+    description: "Penyimpanan bukti terstruktur per kategori",
+    category: "vault",
+    icon: "FolderLock",
+    features: ["Kategorisasi", "Upload file", "Tagging"],
+    applicableDomains: ["legalitas", "perijinan", "sertifikasi", "tender"],
+    applicableIndustries: "all",
+  },
+  {
+    id: "simulator",
+    name: "Simulator & Training",
+    description: "Simulasi skenario untuk pelatihan",
+    category: "simulator",
+    icon: "Gamepad2",
+    features: ["Skenario interaktif", "Feedback", "Scoring"],
+    applicableDomains: ["sertifikasi", "operasional"],
+    applicableIndustries: "all",
+  },
+];
+
+// Sample Mini App Instances - SMAP & PANCEK sebagai sample ManajemenISO
+export const miniAppInstances: MiniAppInstance[] = [
+  // ManajemenISO - Sertifikasi Domain
+  {
+    id: "smap-risk-register",
+    templateId: "risk-register",
+    name: "Risk Register SMAP",
+    description: "Identifikasi risiko penyuapan ISO 37001",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "AlertTriangle",
+    route: "/dashboard/risk-register",
+    status: "active",
+    tags: ["ISO 37001", "Anti Penyuapan"],
+  },
+  {
+    id: "smap-coi",
+    templateId: "declaration",
+    name: "COI Declaration",
+    description: "Deklarasi benturan kepentingan",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "UserX",
+    route: "/dashboard/coi",
+    status: "active",
+    tags: ["ISO 37001", "Conflict of Interest"],
+  },
+  {
+    id: "smap-gratifikasi",
+    templateId: "declaration",
+    name: "Gratifikasi Log",
+    description: "Pencatatan hadiah dan gratifikasi",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "Gift",
+    route: "/dashboard/gratifikasi",
+    status: "active",
+    tags: ["ISO 37001", "Gratifikasi"],
+  },
+  {
+    id: "smap-third-party",
+    templateId: "assessment",
+    name: "Third Party Due Diligence",
+    description: "Screening vendor dan mitra bisnis",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "Users",
+    route: "/dashboard/third-party",
+    status: "active",
+    tags: ["ISO 37001", "Due Diligence"],
+  },
+  {
+    id: "smap-evidence",
+    templateId: "evidence-vault",
+    name: "Evidence Vault SMAP",
+    description: "Penyimpanan bukti per klausul ISO 37001",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "FolderLock",
+    route: "/dashboard/evidence",
+    status: "active",
+    tags: ["ISO 37001", "Bukti Audit"],
+  },
+  // ManajemenISO - Operasional Domain (PANCEK)
+  {
+    id: "pancek-pre-decision",
+    templateId: "checklist",
+    name: "Pre-Decision Checklist",
+    description: "5 pertanyaan kunci sebelum keputusan berisiko",
+    industryId: "manajemen-iso",
+    domainId: "operasional",
+    icon: "CheckCircle",
+    route: "/dashboard/pre-decision",
+    status: "active",
+    tags: ["PANCEK", "Decision Making"],
+  },
+  {
+    id: "pancek-raci",
+    templateId: "tracker",
+    name: "RACI Tracker",
+    description: "Pemetaan tanggung jawab dengan matriks RACI",
+    industryId: "manajemen-iso",
+    domainId: "operasional",
+    icon: "LayoutGrid",
+    route: "/dashboard/raci",
+    status: "active",
+    tags: ["PANCEK", "Responsibility"],
+  },
+  {
+    id: "pancek-ethical",
+    templateId: "simulator",
+    name: "Ethical Simulator",
+    description: "Simulasi skenario dilema etika",
+    industryId: "manajemen-iso",
+    domainId: "operasional",
+    icon: "Lightbulb",
+    route: "/dashboard/ethical",
+    status: "active",
+    tags: ["PANCEK", "Ethics"],
+  },
+  {
+    id: "pancek-policy",
+    templateId: "declaration",
+    name: "Policy Acknowledgement",
+    description: "Tanda tangan digital untuk kebijakan",
+    industryId: "manajemen-iso",
+    domainId: "operasional",
+    icon: "FileCheck",
+    route: "/dashboard/policy",
+    status: "active",
+    tags: ["PANCEK", "Policy"],
+  },
+  {
+    id: "pancek-scorecard",
+    templateId: "assessment",
+    name: "PANCEK Scorecard",
+    description: "Assessment maturity level 6 dimensi",
+    industryId: "manajemen-iso",
+    domainId: "operasional",
+    icon: "BarChart3",
+    route: "/dashboard/scorecard",
+    status: "active",
+    tags: ["PANCEK", "Maturity"],
+  },
+  // ManajemenISO - Siap Audit (Sertifikasi domain)
+  {
+    id: "siap-dokumen",
+    templateId: "document-tracker",
+    name: "Siap Dokumen SMAP",
+    description: "Kelengkapan dokumen ISO 37001",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "FileStack",
+    route: "/dashboard/siap-dokumen",
+    status: "active",
+    tags: ["ISO 37001", "Audit Readiness"],
+  },
+  {
+    id: "siap-internal-audit",
+    templateId: "checklist",
+    name: "Siap Internal Audit",
+    description: "Persiapan audit internal SMAP",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "ClipboardCheck",
+    route: "/dashboard/siap-internal-audit",
+    status: "active",
+    tags: ["ISO 37001", "Internal Audit"],
+  },
+  {
+    id: "siap-eksternal-audit",
+    templateId: "checklist",
+    name: "Siap Eksternal Audit",
+    description: "Persiapan audit sertifikasi",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "Award",
+    route: "/dashboard/siap-eksternal-audit",
+    status: "active",
+    tags: ["ISO 37001", "Certification"],
+  },
+  {
+    id: "siap-surveillance",
+    templateId: "checklist",
+    name: "Siap Surveillance",
+    description: "Surveillance dan perpanjangan sertifikat",
+    industryId: "manajemen-iso",
+    domainId: "sertifikasi",
+    icon: "RefreshCw",
+    route: "/dashboard/siap-surveillance",
+    status: "active",
+    tags: ["ISO 37001", "Surveillance"],
+  },
+  // Sample Coming Soon - Konstruksi
+  {
+    id: "konstruksi-sbu",
+    templateId: "document-tracker",
+    name: "Kelengkapan SBU",
+    description: "Dokumen Sertifikat Badan Usaha Konstruksi",
+    industryId: "konstruksi",
+    domainId: "legalitas",
+    icon: "Building2",
+    route: "/coming-soon",
+    status: "coming-soon",
+    tags: ["PUPR", "SBU"],
+  },
+  {
+    id: "konstruksi-tender",
+    templateId: "checklist",
+    name: "Siap Tender LPSE",
+    description: "Persiapan tender pengadaan pemerintah",
+    industryId: "konstruksi",
+    domainId: "tender",
+    icon: "Briefcase",
+    route: "/coming-soon",
+    status: "coming-soon",
+    tags: ["LPSE", "E-Procurement"],
+  },
+  {
+    id: "konstruksi-k3",
+    templateId: "checklist",
+    name: "SMK3 Readiness",
+    description: "Kesiapan Sistem Manajemen K3",
+    industryId: "konstruksi",
+    domainId: "sertifikasi",
+    icon: "HardHat",
+    route: "/coming-soon",
+    status: "coming-soon",
+    tags: ["SMK3", "ISO 45001"],
+  },
+  // Sample Coming Soon - Kesehatan
+  {
+    id: "kesehatan-akreditasi",
+    templateId: "checklist",
+    name: "Siap Akreditasi RS",
+    description: "Persiapan akreditasi rumah sakit",
+    industryId: "kesehatan",
+    domainId: "sertifikasi",
+    icon: "Hospital",
+    route: "/coming-soon",
+    status: "coming-soon",
+    tags: ["KARS", "Akreditasi"],
+  },
+  {
+    id: "kesehatan-sip",
+    templateId: "document-tracker",
+    name: "Kelengkapan SIP/STR",
+    description: "Tracking Surat Izin Praktik dan STR",
+    industryId: "kesehatan",
+    domainId: "perijinan",
+    icon: "Stethoscope",
+    route: "/coming-soon",
+    status: "coming-soon",
+    tags: ["SIP", "STR"],
+  },
+];
+
 // ============ SMAP APPS ============
 
 // 1. Risk Register SMAP

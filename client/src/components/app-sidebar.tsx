@@ -11,9 +11,12 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
+import { Badge } from "@/components/ui/badge";
 import {
-  Shield,
   LayoutDashboard,
+  Grid3X3,
+  Home,
+  Shield,
   FileCheck,
   Gift,
   Users,
@@ -23,12 +26,35 @@ import {
   Brain,
   FileSignature,
   BarChart3,
-  Home,
   FileText,
   ClipboardCheck,
   Award,
   RefreshCw,
+  Sparkles,
+  Building2,
+  Scale,
+  Briefcase,
+  Settings,
+  ChevronDown,
 } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+
+const mainItems = [
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Katalog Mini Apps", url: "/dashboard/catalog", icon: Grid3X3 },
+];
+
+const domainItems = [
+  { title: "Legalitas", icon: Scale, count: 0 },
+  { title: "Perijinan", icon: FileCheck, count: 0 },
+  { title: "Sertifikasi", icon: Award, count: 10 },
+  { title: "Tender", icon: Briefcase, count: 0 },
+  { title: "Operasional", icon: Settings, count: 5 },
+];
 
 const smapItems = [
   { title: "Risk Register", url: "/dashboard/risk-register", icon: Shield },
@@ -61,11 +87,11 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity" data-testid="link-home">
           <div className="w-8 h-8 rounded-md bg-sidebar-primary flex items-center justify-center">
-            <Shield className="w-5 h-5 text-sidebar-primary-foreground" />
+            <Sparkles className="w-5 h-5 text-sidebar-primary-foreground" />
           </div>
           <div>
-            <span className="font-semibold text-sm">SMAP & PANCEK</span>
-            <p className="text-xs text-sidebar-foreground/60">Suite</p>
+            <span className="font-semibold text-sm">Mini Apps</span>
+            <p className="text-xs text-sidebar-foreground/60">Platform</p>
           </div>
         </Link>
       </SidebarHeader>
@@ -74,25 +100,7 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={location === "/dashboard"}>
-                  <Link href="/dashboard" data-testid="link-dashboard">
-                    <LayoutDashboard />
-                    <span>Dashboard</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-sidebar-foreground/60">
-            SMAP (ISO 37001)
-          </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {smapItems.map((item) => (
+              {mainItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={location === item.url}>
                     <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
@@ -107,38 +115,108 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="text-sidebar-foreground/60">
-            PANCEK Framework
+          <SidebarGroupLabel className="text-sidebar-foreground/60 flex items-center gap-2">
+            <Building2 className="w-3 h-3" />
+            Industri: Manajemen ISO
           </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {pancekItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={location === item.url}>
-                    <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
         </SidebarGroup>
+
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <CollapsibleTrigger asChild>
+              <SidebarGroupLabel className="text-sidebar-foreground/60 cursor-pointer hover:bg-sidebar-accent rounded-md">
+                <Award className="w-3 h-3 mr-1" />
+                Sertifikasi - SMAP
+                <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </SidebarGroupLabel>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {smapItems.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton asChild isActive={location === item.url}>
+                        <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <CollapsibleTrigger asChild>
+              <SidebarGroupLabel className="text-sidebar-foreground/60 cursor-pointer hover:bg-sidebar-accent rounded-md">
+                <Settings className="w-3 h-3 mr-1" />
+                Operasional - PANCEK
+                <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </SidebarGroupLabel>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {pancekItems.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton asChild isActive={location === item.url}>
+                        <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <CollapsibleTrigger asChild>
+              <SidebarGroupLabel className="text-sidebar-foreground/60 cursor-pointer hover:bg-sidebar-accent rounded-md">
+                <ClipboardCheck className="w-3 h-3 mr-1" />
+                Siap Audit
+                <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </SidebarGroupLabel>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {siapAuditItems.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton asChild isActive={location === item.url}>
+                        <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
 
         <SidebarGroup>
           <SidebarGroupLabel className="text-sidebar-foreground/60">
-            Siap Audit SMAP
+            Domain Lain
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {siapAuditItems.map((item) => (
+              {domainItems.filter(d => d.count === 0).map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={location === item.url}>
-                    <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
+                  <SidebarMenuButton disabled className="opacity-50">
+                    <item.icon />
+                    <span>{item.title}</span>
+                    <Badge variant="outline" className="ml-auto text-xs">Soon</Badge>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

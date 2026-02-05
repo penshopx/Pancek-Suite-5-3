@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/landing";
 import DashboardLayout from "@/pages/dashboard/layout";
 import DashboardHome from "@/pages/dashboard/index";
+import Catalog from "@/pages/dashboard/catalog";
 import RiskRegister from "@/pages/dashboard/risk-register";
 import COIDeclaration from "@/pages/dashboard/coi";
 import GratifikasiLog from "@/pages/dashboard/gratifikasi";
@@ -34,6 +35,11 @@ function Router() {
       <Route path="/dashboard">
         <WithDashboardLayout>
           <DashboardHome />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/catalog">
+        <WithDashboardLayout>
+          <Catalog />
         </WithDashboardLayout>
       </Route>
       <Route path="/dashboard/risk-register">
