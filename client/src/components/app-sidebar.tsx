@@ -24,6 +24,10 @@ import {
   FileSignature,
   BarChart3,
   Home,
+  FileText,
+  ClipboardCheck,
+  Award,
+  RefreshCw,
 } from "lucide-react";
 
 const smapItems = [
@@ -40,6 +44,13 @@ const pancekItems = [
   { title: "Ethical Simulator", url: "/dashboard/ethical", icon: Brain },
   { title: "Policy Ack", url: "/dashboard/policy", icon: FileSignature },
   { title: "PANCEK Scorecard", url: "/dashboard/scorecard", icon: BarChart3 },
+];
+
+const siapAuditItems = [
+  { title: "Siap Dokumen", url: "/dashboard/siap-dokumen", icon: FileText },
+  { title: "Siap Internal Audit", url: "/dashboard/siap-internal-audit", icon: ClipboardCheck },
+  { title: "Siap Eksternal/Sertifikasi", url: "/dashboard/siap-eksternal-audit", icon: Award },
+  { title: "Siap Surveillance", url: "/dashboard/siap-surveillance", icon: RefreshCw },
 ];
 
 export function AppSidebar() {
@@ -102,6 +113,26 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {pancekItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild isActive={location === item.url}>
+                    <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-sidebar-foreground/60">
+            Siap Audit SMAP
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {siapAuditItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={location === item.url}>
                     <Link href={item.url} data-testid={`link-${item.url.split('/').pop()}`}>

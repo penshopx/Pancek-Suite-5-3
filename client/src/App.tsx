@@ -18,6 +18,10 @@ import RACITracker from "@/pages/dashboard/raci";
 import EthicalSimulator from "@/pages/dashboard/ethical";
 import PolicyAcknowledgement from "@/pages/dashboard/policy";
 import PANCEKScorecard from "@/pages/dashboard/scorecard";
+import SiapDokumen from "@/pages/dashboard/siap-dokumen";
+import SiapInternalAudit from "@/pages/dashboard/siap-internal-audit";
+import SiapEksternalAudit from "@/pages/dashboard/siap-eksternal-audit";
+import SiapSurveillance from "@/pages/dashboard/siap-surveillance";
 
 function WithDashboardLayout({ children }: { children: React.ReactNode }) {
   return <DashboardLayout>{children}</DashboardLayout>;
@@ -80,6 +84,26 @@ function Router() {
       <Route path="/dashboard/scorecard">
         <WithDashboardLayout>
           <PANCEKScorecard />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/siap-dokumen">
+        <WithDashboardLayout>
+          <SiapDokumen />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/siap-internal-audit">
+        <WithDashboardLayout>
+          <SiapInternalAudit />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/siap-eksternal-audit">
+        <WithDashboardLayout>
+          <SiapEksternalAudit />
+        </WithDashboardLayout>
+      </Route>
+      <Route path="/dashboard/siap-surveillance">
+        <WithDashboardLayout>
+          <SiapSurveillance />
         </WithDashboardLayout>
       </Route>
       <Route component={NotFound} />

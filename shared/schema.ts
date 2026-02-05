@@ -300,6 +300,227 @@ export const insertUserSchema = z.object({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 
+// ============ SIAP AUDIT SMAP APPS ============
+
+// 11. Siap Dokumen SMAP
+export interface DocumentItem {
+  id: string;
+  clause: string;
+  clauseTitle: string;
+  documentName: string;
+  documentType: "kebijakan" | "prosedur" | "instruksi-kerja" | "formulir" | "rekaman";
+  status: "belum-ada" | "draft" | "review" | "approved" | "expired";
+  version: string;
+  owner: string;
+  lastUpdated: string;
+  expiryDate: string;
+  notes: string;
+}
+
+export const insertDocumentItemSchema = z.object({
+  clause: z.string().min(1, "Klausul harus diisi"),
+  clauseTitle: z.string().min(1, "Judul klausul harus diisi"),
+  documentName: z.string().min(1, "Nama dokumen harus diisi"),
+  documentType: z.enum(["kebijakan", "prosedur", "instruksi-kerja", "formulir", "rekaman"]),
+  version: z.string(),
+  owner: z.string().min(1, "Owner harus diisi"),
+  expiryDate: z.string(),
+  notes: z.string(),
+});
+
+export type InsertDocumentItem = z.infer<typeof insertDocumentItemSchema>;
+
+// 12. Siap Internal Audit SMAP
+export interface InternalAudit {
+  id: string;
+  auditPeriod: string;
+  auditNumber: string;
+  auditType: "full" | "partial" | "follow-up";
+  scope: string;
+  leadAuditor: string;
+  auditTeam: string[];
+  status: "planned" | "in-progress" | "completed" | "closed";
+  plannedDate: string;
+  actualDate: string;
+  findings: AuditFinding[];
+  overallResult: "sesuai" | "observasi" | "ketidaksesuaian-minor" | "ketidaksesuaian-mayor";
+  notes: string;
+  createdAt: string;
+}
+
+export interface AuditFinding {
+  id: string;
+  clause: string;
+  findingType: "conformity" | "observation" | "minor-nc" | "major-nc";
+  description: string;
+  evidence: string;
+  rootCause: string;
+  correctiveAction: string;
+  responsiblePerson: string;
+  dueDate: string;
+  status: "open" | "in-progress" | "closed" | "verified";
+  closedDate: string;
+}
+
+export const insertInternalAuditSchema = z.object({
+  auditPeriod: z.string().min(1, "Periode audit harus diisi"),
+  auditNumber: z.string().min(1, "Nomor audit harus diisi"),
+  auditType: z.enum(["full", "partial", "follow-up"]),
+  scope: z.string().min(1, "Lingkup harus diisi"),
+  leadAuditor: z.string().min(1, "Lead auditor harus diisi"),
+  auditTeam: z.array(z.string()),
+  plannedDate: z.string(),
+  notes: z.string(),
+});
+
+export type InsertInternalAudit = z.infer<typeof insertInternalAuditSchema>;
+
+export const insertAuditFindingSchema = z.object({
+  clause: z.string().min(1, "Klausul harus diisi"),
+  findingType: z.enum(["conformity", "observation", "minor-nc", "major-nc"]),
+  description: z.string().min(1, "Deskripsi harus diisi"),
+  evidence: z.string(),
+  rootCause: z.string(),
+  correctiveAction: z.string(),
+  responsiblePerson: z.string(),
+  dueDate: z.string(),
+});
+
+export type InsertAuditFinding = z.infer<typeof insertAuditFindingSchema>;
+
+// 13. Siap Eksternal Audit/Sertifikasi SMAP
+export interface ExternalAudit {
+  id: string;
+  certificationBody: string;
+  auditType: "stage-1" | "stage-2" | "surveillance" | "recertification";
+  auditPeriod: string;
+  plannedDate: string;
+  actualDate: string;
+  leadAuditor: string;
+  auditTeam: string[];
+  status: "preparation" | "scheduled" | "in-progress" | "completed" | "certified";
+  preAuditChecklist: PreAuditCheckItem[];
+  findings: ExternalFinding[];
+  result: "pending" | "passed" | "passed-with-conditions" | "failed";
+  certificateNumber: string;
+  certificateIssueDate: string;
+  certificateExpiryDate: string;
+  notes: string;
+  createdAt: string;
+}
+
+export interface PreAuditCheckItem {
+  id: string;
+  category: string;
+  item: string;
+  status: "completed" | "in-progress" | "not-started";
+  evidence: string;
+  notes: string;
+}
+
+export interface ExternalFinding {
+  id: string;
+  clause: string;
+  findingType: "observation" | "minor-nc" | "major-nc";
+  description: string;
+  auditorName: string;
+  correctiveAction: string;
+  targetDate: string;
+  status: "open" | "submitted" | "accepted" | "closed";
+  closedDate: string;
+}
+
+export const insertExternalAuditSchema = z.object({
+  certificationBody: z.string().min(1, "Lembaga sertifikasi harus diisi"),
+  auditType: z.enum(["stage-1", "stage-2", "surveillance", "recertification"]),
+  auditPeriod: z.string().min(1, "Periode audit harus diisi"),
+  plannedDate: z.string(),
+  leadAuditor: z.string(),
+  notes: z.string(),
+});
+
+export type InsertExternalAudit = z.infer<typeof insertExternalAuditSchema>;
+
+// 14. Siap Surveillance/Perpanjang Sertifikat SMAP
+export interface SurveillanceAudit {
+  id: string;
+  surveillanceNumber: number;
+  certificationBody: string;
+  certificateNumber: string;
+  currentCertExpiryDate: string;
+  scheduledDate: string;
+  actualDate: string;
+  status: "upcoming" | "preparation" | "scheduled" | "completed" | "extended";
+  preparationChecklist: SurveillanceCheckItem[];
+  changesInScope: string;
+  majorChanges: string[];
+  continuousImprovements: string[];
+  findings: ExternalFinding[];
+  result: "pending" | "maintained" | "suspended" | "withdrawn";
+  nextSurveillanceDate: string;
+  notes: string;
+  createdAt: string;
+}
+
+export interface SurveillanceCheckItem {
+  id: string;
+  category: "documents" | "records" | "improvement" | "nc-closure" | "scope-changes";
+  item: string;
+  status: "completed" | "in-progress" | "not-started" | "not-applicable";
+  dueDate: string;
+  responsiblePerson: string;
+  notes: string;
+}
+
+export const insertSurveillanceAuditSchema = z.object({
+  surveillanceNumber: z.number().min(1).max(2),
+  certificationBody: z.string().min(1, "Lembaga sertifikasi harus diisi"),
+  certificateNumber: z.string().min(1, "Nomor sertifikat harus diisi"),
+  currentCertExpiryDate: z.string(),
+  scheduledDate: z.string(),
+  changesInScope: z.string(),
+  majorChanges: z.array(z.string()),
+  continuousImprovements: z.array(z.string()),
+  notes: z.string(),
+});
+
+export type InsertSurveillanceAudit = z.infer<typeof insertSurveillanceAuditSchema>;
+
+// ISO 37001 Clauses Reference
+export const iso37001Clauses = [
+  { clause: "4.1", title: "Memahami organisasi dan konteksnya" },
+  { clause: "4.2", title: "Memahami kebutuhan dan harapan pihak berkepentingan" },
+  { clause: "4.3", title: "Menentukan ruang lingkup SMAP" },
+  { clause: "4.4", title: "Sistem Manajemen Anti Penyuapan" },
+  { clause: "4.5", title: "Penilaian risiko penyuapan" },
+  { clause: "5.1", title: "Kepemimpinan dan komitmen" },
+  { clause: "5.2", title: "Kebijakan anti penyuapan" },
+  { clause: "5.3", title: "Peran, tanggung jawab dan wewenang organisasi" },
+  { clause: "6.1", title: "Tindakan untuk menangani risiko dan peluang" },
+  { clause: "6.2", title: "Sasaran anti penyuapan dan rencana pencapaian" },
+  { clause: "7.1", title: "Sumber daya" },
+  { clause: "7.2", title: "Kompetensi" },
+  { clause: "7.3", title: "Kesadaran dan pelatihan" },
+  { clause: "7.4", title: "Komunikasi" },
+  { clause: "7.5", title: "Informasi terdokumentasi" },
+  { clause: "8.1", title: "Perencanaan dan pengendalian operasional" },
+  { clause: "8.2", title: "Uji tuntas (Due diligence)" },
+  { clause: "8.3", title: "Pengendalian keuangan" },
+  { clause: "8.4", title: "Pengendalian non-keuangan" },
+  { clause: "8.5", title: "Penerapan pengendalian anti penyuapan oleh organisasi terkendali dan mitra bisnis" },
+  { clause: "8.6", title: "Komitmen anti penyuapan" },
+  { clause: "8.7", title: "Hadiah, keramahtamahan, donasi dan manfaat serupa" },
+  { clause: "8.8", title: "Mengelola ketidakcukupan pengendalian anti penyuapan" },
+  { clause: "8.9", title: "Menyampaikan kekhawatiran" },
+  { clause: "8.10", title: "Investigasi dan penanganan penyuapan" },
+  { clause: "9.1", title: "Pemantauan, pengukuran, analisis dan evaluasi" },
+  { clause: "9.2", title: "Audit internal" },
+  { clause: "9.3", title: "Tinjauan manajemen" },
+  { clause: "9.4", title: "Tinjauan oleh fungsi kepatuhan anti penyuapan" },
+  { clause: "10.1", title: "Ketidaksesuaian dan tindakan korektif" },
+  { clause: "10.2", title: "Perbaikan berkelanjutan" },
+];
+
 // Dashboard Stats
 export interface DashboardStats {
   totalRisks: number;
@@ -309,4 +530,14 @@ export interface DashboardStats {
   thirdPartyFlagged: number;
   pancekScore: number;
   maturityLevel: string;
+}
+
+// Audit Readiness Stats
+export interface AuditReadinessStats {
+  documentReadiness: number;
+  internalAuditStatus: string;
+  externalAuditStatus: string;
+  surveillanceStatus: string;
+  openFindings: number;
+  daysToNextAudit: number;
 }
