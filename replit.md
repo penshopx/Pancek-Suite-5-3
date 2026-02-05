@@ -4,6 +4,8 @@
 
 Platform generik untuk Mini Apps yang dapat diterapkan untuk **5 Domain x 50 Industri/Profesi**. SMAP dan PANCEK adalah sample implementasi untuk industri Manajemen ISO.
 
+**Penting:** SMAP dan PANCEK BUKAN produk dominan - keduanya hanya **sample/contoh** pembuatan mini apps pada salah satu industri (Manajemen ISO). Mini apps yang akan dikembangkan bersifat **mandiri** untuk pemecahan masalah spesifik pada masing-masing profesi, usaha, dan industrinya.
+
 ### Arsitektur Matriks
 
 ```
