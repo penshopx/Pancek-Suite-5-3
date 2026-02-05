@@ -1,11 +1,19 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
@@ -44,33 +52,34 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { InternalAudit, AuditFinding } from "@shared/schema";
+import { insertInternalAuditSchema } from "@shared/schema";
 
 function getAuditStatusBadge(status: string) {
   switch (status) {
     case "completed":
     case "closed":
-      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="w-3 h-3 mr-1" /> {status === "closed" ? "Closed" : "Completed"}</Badge>;
+      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" data-testid={`badge-audit-status-${status}`}><CheckCircle2 className="w-3 h-3 mr-1" /> {status === "closed" ? "Closed" : "Completed"}</Badge>;
     case "in-progress":
-      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400"><Clock className="w-3 h-3 mr-1" /> In Progress</Badge>;
+      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400" data-testid="badge-audit-status-in-progress"><Clock className="w-3 h-3 mr-1" /> In Progress</Badge>;
     case "planned":
-      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400"><Calendar className="w-3 h-3 mr-1" /> Planned</Badge>;
+      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400" data-testid="badge-audit-status-planned"><Calendar className="w-3 h-3 mr-1" /> Planned</Badge>;
     default:
-      return <Badge variant="secondary">{status}</Badge>;
+      return <Badge variant="secondary" data-testid="badge-audit-status-unknown">{status}</Badge>;
   }
 }
 
 function getFindingTypeBadge(type: string) {
   switch (type) {
     case "conformity":
-      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="w-3 h-3 mr-1" /> Sesuai</Badge>;
+      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" data-testid="badge-finding-conformity"><CheckCircle2 className="w-3 h-3 mr-1" /> Sesuai</Badge>;
     case "observation":
-      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400"><FileSearch className="w-3 h-3 mr-1" /> Observasi</Badge>;
+      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400" data-testid="badge-finding-observation"><FileSearch className="w-3 h-3 mr-1" /> Observasi</Badge>;
     case "minor-nc":
-      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400"><AlertTriangle className="w-3 h-3 mr-1" /> Minor NC</Badge>;
+      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400" data-testid="badge-finding-minor"><AlertTriangle className="w-3 h-3 mr-1" /> Minor NC</Badge>;
     case "major-nc":
-      return <Badge variant="destructive"><XCircle className="w-3 h-3 mr-1" /> Major NC</Badge>;
+      return <Badge variant="destructive" data-testid="badge-finding-major"><XCircle className="w-3 h-3 mr-1" /> Major NC</Badge>;
     default:
-      return <Badge variant="secondary">{type}</Badge>;
+      return <Badge variant="secondary" data-testid="badge-finding-unknown">{type}</Badge>;
   }
 }
 
@@ -78,13 +87,13 @@ function getFindingStatusBadge(status: string) {
   switch (status) {
     case "closed":
     case "verified":
-      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="w-3 h-3 mr-1" /> {status === "verified" ? "Verified" : "Closed"}</Badge>;
+      return <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" data-testid={`badge-finding-status-${status}`}><CheckCircle2 className="w-3 h-3 mr-1" /> {status === "verified" ? "Verified" : "Closed"}</Badge>;
     case "in-progress":
-      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400"><Clock className="w-3 h-3 mr-1" /> In Progress</Badge>;
+      return <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400" data-testid="badge-finding-status-in-progress"><Clock className="w-3 h-3 mr-1" /> In Progress</Badge>;
     case "open":
-      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400"><AlertTriangle className="w-3 h-3 mr-1" /> Open</Badge>;
+      return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 dark:text-amber-400" data-testid="badge-finding-status-open"><AlertTriangle className="w-3 h-3 mr-1" /> Open</Badge>;
     default:
-      return <Badge variant="secondary">{status}</Badge>;
+      return <Badge variant="secondary" data-testid="badge-finding-status-unknown">{status}</Badge>;
   }
 }
 
@@ -100,34 +109,7 @@ const mockAudits: InternalAudit[] = [
     status: "completed",
     plannedDate: "2024-01-15",
     actualDate: "2024-01-15",
-    findings: [
-      {
-        id: "f1",
-        clause: "8.7",
-        findingType: "minor-nc",
-        description: "Prosedur gratifikasi belum mencakup threshold nilai pemberian",
-        evidence: "PRO-SMAP-005 Rev. 1.0",
-        rootCause: "Kurangnya detail dalam penyusunan prosedur awal",
-        correctiveAction: "Revisi prosedur dengan menambahkan threshold nilai",
-        responsiblePerson: "Manager HR",
-        dueDate: "2024-02-15",
-        status: "closed",
-        closedDate: "2024-02-10",
-      },
-      {
-        id: "f2",
-        clause: "7.3",
-        findingType: "observation",
-        description: "Materi pelatihan SMAP perlu diperbaharui dengan contoh kasus terbaru",
-        evidence: "Training material 2023",
-        rootCause: "",
-        correctiveAction: "Update materi pelatihan dengan case study terbaru",
-        responsiblePerson: "Training Coordinator",
-        dueDate: "2024-03-01",
-        status: "in-progress",
-        closedDate: "",
-      },
-    ],
+    findings: [],
     overallResult: "ketidaksesuaian-minor",
     notes: "Audit berjalan lancar, ditemukan 1 minor NC dan 1 observasi",
     createdAt: "2024-01-10",
@@ -197,14 +179,32 @@ export default function SiapInternalAudit() {
   const [findings] = useState<AuditFinding[]>(mockAllFindings);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+  const form = useForm({
+    resolver: zodResolver(insertInternalAuditSchema),
+    defaultValues: {
+      auditPeriod: "",
+      auditNumber: "",
+      auditType: "full" as const,
+      scope: "",
+      leadAuditor: "",
+      auditTeam: [] as string[],
+      plannedDate: "",
+      notes: "",
+    },
+  });
+
+  const onSubmit = (data: any) => {
+    console.log(data);
+    setIsDialogOpen(false);
+    form.reset();
+  };
+
   const stats = {
     totalAudits: audits.length,
     completedAudits: audits.filter((a) => a.status === "completed" || a.status === "closed").length,
     plannedAudits: audits.filter((a) => a.status === "planned").length,
     openFindings: findings.filter((f) => f.status === "open" || f.status === "in-progress").length,
     closedFindings: findings.filter((f) => f.status === "closed" || f.status === "verified").length,
-    minorNC: findings.filter((f) => f.findingType === "minor-nc").length,
-    majorNC: findings.filter((f) => f.findingType === "major-nc").length,
   };
 
   const findingClosureRate = stats.closedFindings + stats.openFindings > 0
@@ -216,7 +216,7 @@ export default function SiapInternalAudit() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold" data-testid="text-internal-audit-title">Siap Internal Audit SMAP</h1>
-          <p className="text-muted-foreground">Kelola audit internal dan tindak lanjut temuan</p>
+          <p className="text-muted-foreground" data-testid="text-internal-audit-subtitle">Kelola audit internal dan tindak lanjut temuan</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -226,58 +226,121 @@ export default function SiapInternalAudit() {
           </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Jadwalkan Audit Internal Baru</DialogTitle>
-              <DialogDescription>Buat jadwal audit internal SMAP</DialogDescription>
+              <DialogTitle data-testid="text-dialog-title">Jadwalkan Audit Internal Baru</DialogTitle>
+              <DialogDescription data-testid="text-dialog-description">Buat jadwal audit internal SMAP</DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Nomor Audit</Label>
-                  <Input placeholder="IA-SMAP-2024-001" data-testid="input-audit-number" />
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="auditNumber"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Nomor Audit</FormLabel>
+                        <FormControl>
+                          <Input placeholder="IA-SMAP-2024-001" {...field} data-testid="input-audit-number" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="auditPeriod"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Periode</FormLabel>
+                        <FormControl>
+                          <Input placeholder="2024" {...field} data-testid="input-period" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
-                <div className="space-y-2">
-                  <Label>Periode</Label>
-                  <Input placeholder="2024" data-testid="input-period" />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="auditType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Tipe Audit</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger data-testid="select-audit-type">
+                              <SelectValue placeholder="Pilih tipe" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="full" data-testid="option-audit-full">Full Audit</SelectItem>
+                            <SelectItem value="partial" data-testid="option-audit-partial">Partial Audit</SelectItem>
+                            <SelectItem value="follow-up" data-testid="option-audit-followup">Follow-up Audit</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="plannedDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Tanggal Rencana</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} data-testid="input-planned-date" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Tipe Audit</Label>
-                  <Select>
-                    <SelectTrigger data-testid="select-audit-type">
-                      <SelectValue placeholder="Pilih tipe" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="full">Full Audit</SelectItem>
-                      <SelectItem value="partial">Partial Audit</SelectItem>
-                      <SelectItem value="follow-up">Follow-up Audit</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <FormField
+                  control={form.control}
+                  name="scope"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Lingkup Audit</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Jelaskan lingkup audit..." {...field} data-testid="input-scope" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="leadAuditor"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Lead Auditor</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Nama lead auditor" {...field} data-testid="input-lead-auditor" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="notes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Catatan</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Catatan tambahan..." {...field} data-testid="input-notes" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="flex justify-end gap-2">
+                  <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)} data-testid="button-cancel">Batal</Button>
+                  <Button type="submit" data-testid="button-save-audit">Simpan</Button>
                 </div>
-                <div className="space-y-2">
-                  <Label>Tanggal Rencana</Label>
-                  <Input type="date" data-testid="input-planned-date" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label>Lingkup Audit</Label>
-                <Textarea placeholder="Jelaskan lingkup audit..." data-testid="input-scope" />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Lead Auditor</Label>
-                  <Input placeholder="Nama lead auditor" data-testid="input-lead-auditor" />
-                </div>
-                <div className="space-y-2">
-                  <Label>Tim Audit</Label>
-                  <Input placeholder="Pisahkan dengan koma" data-testid="input-team" />
-                </div>
-              </div>
-              <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Batal</Button>
-                <Button onClick={() => setIsDialogOpen(false)} data-testid="button-save-audit">Simpan</Button>
-              </div>
-            </div>
+              </form>
+            </Form>
           </DialogContent>
         </Dialog>
       </div>
@@ -287,9 +350,9 @@ export default function SiapInternalAudit() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Audit</p>
-                <p className="text-2xl font-bold">{stats.totalAudits}</p>
-                <p className="text-xs text-muted-foreground">{stats.completedAudits} selesai</p>
+                <p className="text-sm text-muted-foreground" data-testid="text-total-audits-label">Total Audit</p>
+                <p className="text-2xl font-bold" data-testid="text-total-audits-value">{stats.totalAudits}</p>
+                <p className="text-xs text-muted-foreground" data-testid="text-total-audits-detail">{stats.completedAudits} selesai</p>
               </div>
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <ClipboardCheck className="w-5 h-5 text-primary" />
@@ -302,9 +365,9 @@ export default function SiapInternalAudit() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Audit Terjadwal</p>
-                <p className="text-2xl font-bold text-amber-600">{stats.plannedAudits}</p>
-                <p className="text-xs text-muted-foreground">Menunggu pelaksanaan</p>
+                <p className="text-sm text-muted-foreground" data-testid="text-planned-label">Audit Terjadwal</p>
+                <p className="text-2xl font-bold text-amber-600" data-testid="text-planned-value">{stats.plannedAudits}</p>
+                <p className="text-xs text-muted-foreground" data-testid="text-planned-detail">Menunggu pelaksanaan</p>
               </div>
               <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
                 <Calendar className="w-5 h-5 text-amber-500" />
@@ -317,9 +380,9 @@ export default function SiapInternalAudit() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Temuan Terbuka</p>
-                <p className="text-2xl font-bold text-red-600">{stats.openFindings}</p>
-                <p className="text-xs text-muted-foreground">Perlu tindak lanjut</p>
+                <p className="text-sm text-muted-foreground" data-testid="text-open-findings-label">Temuan Terbuka</p>
+                <p className="text-2xl font-bold text-red-600" data-testid="text-open-findings-value">{stats.openFindings}</p>
+                <p className="text-xs text-muted-foreground" data-testid="text-open-findings-detail">Perlu tindak lanjut</p>
               </div>
               <div className="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
@@ -332,9 +395,9 @@ export default function SiapInternalAudit() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Closure Rate</p>
-                <p className="text-2xl font-bold text-emerald-600">{findingClosureRate}%</p>
-                <p className="text-xs text-muted-foreground">Temuan tertutup</p>
+                <p className="text-sm text-muted-foreground" data-testid="text-closure-rate-label">Closure Rate</p>
+                <p className="text-2xl font-bold text-emerald-600" data-testid="text-closure-rate-value">{findingClosureRate}%</p>
+                <p className="text-xs text-muted-foreground" data-testid="text-closure-rate-detail">Temuan tertutup</p>
               </div>
               <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
                 <TrendingUp className="w-5 h-5 text-emerald-500" />
@@ -354,8 +417,8 @@ export default function SiapInternalAudit() {
         <TabsContent value="audits">
           <Card data-testid="card-audit-list">
             <CardHeader>
-              <CardTitle>Riwayat Audit Internal</CardTitle>
-              <CardDescription>Daftar audit internal yang telah dan akan dilaksanakan</CardDescription>
+              <CardTitle data-testid="text-audit-list-title">Riwayat Audit Internal</CardTitle>
+              <CardDescription data-testid="text-audit-list-description">Daftar audit internal yang telah dan akan dilaksanakan</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="rounded-md border overflow-x-auto">
@@ -374,20 +437,20 @@ export default function SiapInternalAudit() {
                   <TableBody>
                     {audits.map((audit) => (
                       <TableRow key={audit.id} data-testid={`row-audit-${audit.id}`}>
-                        <TableCell className="font-medium">{audit.auditNumber}</TableCell>
-                        <TableCell>
+                        <TableCell className="font-medium" data-testid={`cell-audit-number-${audit.id}`}>{audit.auditNumber}</TableCell>
+                        <TableCell data-testid={`cell-audit-type-${audit.id}`}>
                           <Badge variant="outline" className="capitalize">{audit.auditType}</Badge>
                         </TableCell>
-                        <TableCell className="max-w-[200px] truncate">{audit.scope}</TableCell>
-                        <TableCell>
+                        <TableCell className="max-w-[200px] truncate" data-testid={`cell-audit-scope-${audit.id}`}>{audit.scope}</TableCell>
+                        <TableCell data-testid={`cell-audit-lead-${audit.id}`}>
                           <div className="flex items-center gap-2">
                             <Users className="w-4 h-4 text-muted-foreground" />
                             {audit.leadAuditor}
                           </div>
                         </TableCell>
-                        <TableCell>{audit.actualDate || audit.plannedDate}</TableCell>
-                        <TableCell>{getAuditStatusBadge(audit.status)}</TableCell>
-                        <TableCell>
+                        <TableCell data-testid={`cell-audit-date-${audit.id}`}>{audit.actualDate || audit.plannedDate}</TableCell>
+                        <TableCell data-testid={`cell-audit-status-${audit.id}`}>{getAuditStatusBadge(audit.status)}</TableCell>
+                        <TableCell data-testid={`cell-audit-result-${audit.id}`}>
                           {audit.status === "completed" || audit.status === "closed" ? (
                             <Badge variant="outline" className="capitalize">
                               {audit.overallResult.replace("-", " ")}
@@ -408,8 +471,8 @@ export default function SiapInternalAudit() {
         <TabsContent value="findings">
           <Card data-testid="card-findings-list">
             <CardHeader>
-              <CardTitle>Temuan Audit & Tindakan Korektif</CardTitle>
-              <CardDescription>Tracking penyelesaian temuan audit internal</CardDescription>
+              <CardTitle data-testid="text-findings-list-title">Temuan Audit & Tindakan Korektif</CardTitle>
+              <CardDescription data-testid="text-findings-list-description">Tracking penyelesaian temuan audit internal</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="rounded-md border overflow-x-auto">
@@ -428,13 +491,13 @@ export default function SiapInternalAudit() {
                   <TableBody>
                     {findings.map((finding) => (
                       <TableRow key={finding.id} data-testid={`row-finding-${finding.id}`}>
-                        <TableCell className="font-medium">{finding.clause}</TableCell>
-                        <TableCell>{getFindingTypeBadge(finding.findingType)}</TableCell>
-                        <TableCell className="max-w-[200px] truncate">{finding.description}</TableCell>
-                        <TableCell className="max-w-[200px] truncate">{finding.correctiveAction || "-"}</TableCell>
-                        <TableCell>{finding.responsiblePerson}</TableCell>
-                        <TableCell>{finding.dueDate}</TableCell>
-                        <TableCell>{getFindingStatusBadge(finding.status)}</TableCell>
+                        <TableCell className="font-medium" data-testid={`cell-finding-clause-${finding.id}`}>{finding.clause}</TableCell>
+                        <TableCell data-testid={`cell-finding-type-${finding.id}`}>{getFindingTypeBadge(finding.findingType)}</TableCell>
+                        <TableCell className="max-w-[200px] truncate" data-testid={`cell-finding-desc-${finding.id}`}>{finding.description}</TableCell>
+                        <TableCell className="max-w-[200px] truncate" data-testid={`cell-finding-action-${finding.id}`}>{finding.correctiveAction || "-"}</TableCell>
+                        <TableCell data-testid={`cell-finding-pic-${finding.id}`}>{finding.responsiblePerson}</TableCell>
+                        <TableCell data-testid={`cell-finding-due-${finding.id}`}>{finding.dueDate}</TableCell>
+                        <TableCell data-testid={`cell-finding-status-${finding.id}`}>{getFindingStatusBadge(finding.status)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -447,37 +510,37 @@ export default function SiapInternalAudit() {
         <TabsContent value="schedule">
           <Card data-testid="card-audit-program">
             <CardHeader>
-              <CardTitle>Program Audit Tahunan</CardTitle>
-              <CardDescription>Jadwal audit internal SMAP tahun berjalan</CardDescription>
+              <CardTitle data-testid="text-program-title">Program Audit Tahunan</CardTitle>
+              <CardDescription data-testid="text-program-description">Jadwal audit internal SMAP tahun berjalan</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   {["Q1", "Q2", "Q3", "Q4"].map((quarter, index) => (
-                    <Card key={quarter} className={index === 0 ? "border-primary" : ""}>
+                    <Card key={quarter} className={index === 0 ? "border-primary" : ""} data-testid={`card-quarter-${quarter}`}>
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="font-semibold">{quarter} 2024</span>
-                          {index === 0 && <Badge variant="default">Current</Badge>}
+                          <span className="font-semibold" data-testid={`text-quarter-label-${quarter}`}>{quarter} 2024</span>
+                          {index === 0 && <Badge variant="default" data-testid="badge-current-quarter">Current</Badge>}
                         </div>
                         {index === 0 ? (
                           <div className="space-y-2">
                             <div className="flex items-center gap-2 text-sm">
                               <Target className="w-4 h-4 text-primary" />
-                              <span>Full Audit SMAP</span>
+                              <span data-testid={`text-quarter-audit-${quarter}`}>Full Audit SMAP</span>
                             </div>
-                            <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600">Selesai</Badge>
+                            <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600" data-testid={`badge-quarter-status-${quarter}`}>Selesai</Badge>
                           </div>
                         ) : index === 1 ? (
                           <div className="space-y-2">
                             <div className="flex items-center gap-2 text-sm">
                               <Target className="w-4 h-4 text-primary" />
-                              <span>Follow-up Audit</span>
+                              <span data-testid={`text-quarter-audit-${quarter}`}>Follow-up Audit</span>
                             </div>
-                            <Badge variant="secondary" className="bg-amber-500/10 text-amber-600">Terjadwal</Badge>
+                            <Badge variant="secondary" className="bg-amber-500/10 text-amber-600" data-testid={`badge-quarter-status-${quarter}`}>Terjadwal</Badge>
                           </div>
                         ) : (
-                          <p className="text-sm text-muted-foreground">Belum dijadwalkan</p>
+                          <p className="text-sm text-muted-foreground" data-testid={`text-quarter-empty-${quarter}`}>Belum dijadwalkan</p>
                         )}
                       </CardContent>
                     </Card>

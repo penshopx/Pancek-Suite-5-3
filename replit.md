@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is an Indonesian Anti-Bribery Management System (Sistem Manajemen Anti Penyuapan) built for ISO 37001 compliance. The application provides 10 integrated mini-apps:
+This is an Indonesian Anti-Bribery Management System (Sistem Manajemen Anti Penyuapan) built for ISO 37001 compliance. The application provides 14 integrated mini-apps:
 
 ### SMAP Apps (5):
 1. **Risk Register** - Identifikasi dan kelola risiko penyuapan dengan kalkulasi otomatis
@@ -18,12 +18,27 @@ This is an Indonesian Anti-Bribery Management System (Sistem Manajemen Anti Peny
 4. **Policy Acknowledgement** - Tanda tangan digital untuk kebijakan
 5. **PANCEK Scorecard** - Assessment maturity level 6 dimensi PANCEK
 
+### Siap Audit SMAP Apps (4):
+1. **Siap Dokumen SMAP** - Checklist dan tracking kelengkapan dokumen ISO 37001 per klausul
+2. **Siap Internal Audit SMAP** - Persiapan dan tracking audit internal dengan temuan dan tindakan korektif
+3. **Siap Eksternal Audit/Sertifikasi SMAP** - Persiapan audit sertifikasi Stage 1 & Stage 2 dengan checklist lengkap
+4. **Siap Surveillance/Perpanjang Sertifikat SMAP** - Tracking surveillance audit dan timeline perpanjangan sertifikat
+
 The system serves Indonesian companies implementing anti-bribery compliance frameworks, with all user-facing content in Bahasa Indonesia.
 
-## Recent Changes (January 2026)
+## Recent Changes (February 2026)
+- Added 4 new Siap Audit SMAP modules for audit readiness tracking
+- Siap Dokumen SMAP: Document management with ISO 37001 clause reference
+- Siap Internal Audit SMAP: Internal audit planning, findings, and corrective action tracking
+- Siap Eksternal Audit/Sertifikasi SMAP: External certification audit preparation with checklist
+- Siap Surveillance/Perpanjang Sertifikat SMAP: Surveillance audit and certificate extension timeline
+- All forms use react-hook-form with zodResolver validation
+- Complete data-testid coverage for testing
+
+## Previous Changes (January 2026)
 - Built complete frontend with professional blue/slate design theme
 - Implemented landing page with hero, features, pricing sections
-- Created dashboard with sidebar navigation for all 10 mini apps
+- Created dashboard with sidebar navigation for all 14 mini apps
 - Backend APIs with in-memory storage (MemStorage) for Risk Register, COI, Gratifikasi, Third Party, Evidence, Pre-Decision, RACI, Ethical Simulator, Policy Acknowledgement, and PANCEK Scorecard
 - Dashboard, Risk Register, and COI integrated with backend using React Query
 - Other mini apps have working UI with local state (data doesn't persist across sessions)
