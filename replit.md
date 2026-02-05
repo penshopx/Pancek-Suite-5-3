@@ -30,6 +30,22 @@ Kesehatan  │  (soon)  │  (soon)  │  (soon)    │ (soon) │   (soon)    �
 - Pertanian, Perikanan, Perhubungan, Telekomunikasi, Manufaktur
 - Lingkungan, Ketenagakerjaan, Hukum, Keuangan, Perdagangan
 
+### Orientasi Mini Apps
+Mini Apps berorientasi pada **pemecahan masalah** di setiap lini bisnis, khususnya pada:
+- **Fase Teknis** - Tools untuk pelaksanaan teknis pekerjaan
+- **Fase Operasional** - Aplikasi untuk kelancaran operasi harian
+- **Fase Produksi** - Mini apps untuk efisiensi proses produksi
+- **Fase Manajerial** - Tools untuk pengambilan keputusan dan kontrol
+- **Fase Marketing** - Aplikasi untuk percepatan pemasaran
+
+Tujuan Mini Apps:
+- Menyelesaikan problem spesifik
+- Akselerasi proses kerja
+- Memudahkan pekerjaan kompleks
+- Mempercepat hasil
+- Meningkatkan efisiensi
+- Meningkatkan produktivitas
+
 ### Mini App Templates (7 jenis)
 1. **Risk Register** - Identifikasi dan kelola risiko dengan matriks
 2. **Checklist & Readiness** - Tracking kesiapan dengan checklist terstruktur

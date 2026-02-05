@@ -2,6 +2,17 @@ import { z } from "zod";
 
 // ============ PLATFORM GENERIK ============
 
+// Business Phases - Fase bisnis dimana Mini Apps dibutuhkan
+export const businessPhases = [
+  { id: "teknis", name: "Fase Teknis", description: "Tools untuk pelaksanaan teknis pekerjaan", icon: "Wrench" },
+  { id: "operasional", name: "Fase Operasional", description: "Aplikasi untuk kelancaran operasi harian", icon: "Settings" },
+  { id: "produksi", name: "Fase Produksi", description: "Mini apps untuk efisiensi proses produksi", icon: "Factory" },
+  { id: "manajerial", name: "Fase Manajerial", description: "Tools untuk pengambilan keputusan dan kontrol", icon: "BarChart3" },
+  { id: "marketing", name: "Fase Marketing", description: "Aplikasi untuk percepatan pemasaran", icon: "Megaphone" },
+] as const;
+
+export type BusinessPhaseId = typeof businessPhases[number]["id"];
+
 // Domain - 5 Domain Utama
 export const domains = [
   { id: "legalitas", name: "Legalitas", description: "Dokumen legal dan badan usaha", icon: "Scale" },
