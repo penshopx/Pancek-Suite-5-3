@@ -71,6 +71,26 @@ Tujuan Mini Apps:
 The system serves Indonesian companies across all industries, with all user-facing content in Bahasa Indonesia.
 
 ## Recent Changes (February 2026)
+
+### Authentication & Monetization (Latest)
+- **Replit Auth Integration**: User authentication via Google, GitHub, X, Apple, email/password
+- **Payment System**: Mayar.id payment gateway + conventional bank transfer support
+  - Routes: `/api/payments/mayar`, `/api/payments/transfer`, `/api/payments/orders`
+  - Webhook: `/api/webhooks/mayar` for payment status updates
+  - All payment routes protected with authentication and ownership verification
+- **Dual Chatbot System**:
+  - Platform Assistant (bottom-right): OpenAI-powered chatbot for app features help
+  - Knowledge Base (bottom-left): Embedded iframe to chat.dokumentender.com
+- **Landing Page Updates**: Auth buttons, user avatar, logout functionality
+
+### Environment Variables Required
+- `MAYAR_API_KEY`: Mayar.id API key for payment processing
+- `MAYAR_WEBHOOK_SECRET`: (Optional) Webhook signature verification
+- `AI_INTEGRATIONS_OPENAI_API_KEY`: Auto-configured via Replit AI Integrations
+- `AI_INTEGRATIONS_OPENAI_BASE_URL`: Auto-configured via Replit AI Integrations
+- `SESSION_SECRET`: Auto-configured for session management
+
+### Previous Changes
 - Expanded to full Product Ecosystem with 6 product categories
 - Added 200+ Builder products across 12 clusters (Mega Blueprint)
 - Product Categories: Mini Apps, Builders, E-Courses, Chatbots, Analyzers, E-Books

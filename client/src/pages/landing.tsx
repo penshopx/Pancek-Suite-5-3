@@ -3,6 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Link } from "wouter";
+import { useAuth } from "@/hooks/use-auth";
+import { ChatbotWidget } from "@/components/chatbot-widget";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { LogIn, LogOut } from "lucide-react";
 import {
   Sparkles,
   Search,
@@ -57,6 +61,8 @@ const phaseIcons: Record<string, any> = {
 const totalBuilders = builderClusters.reduce((acc, c) => acc + c.count, 0);
 
 export default function LandingPage() {
+  const { user, isLoading, isAuthenticated, logout } = useAuth();
+
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 glass border-b">
@@ -80,12 +86,39 @@ export default function LandingPage() {
           </nav>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link href="/dashboard">
-              <Button data-testid="button-dashboard">
-                Jelajahi Platform
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
-            </Link>
+            {isLoading ? (
+              <div className="h-9 w-20 bg-muted animate-pulse rounded-md" />
+            ) : isAuthenticated && user ? (
+              <div className="flex items-center gap-2">
+                <Link href="/dashboard">
+                  <Button variant="ghost" size="sm" data-testid="button-dashboard">
+                    Dashboard
+                  </Button>
+                </Link>
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
+                  <AvatarFallback>{user.firstName?.[0] || user.email?.[0] || "U"}</AvatarFallback>
+                </Avatar>
+                <Button variant="ghost" size="icon" onClick={() => logout()} data-testid="button-logout">
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <a href="/api/login">
+                  <Button variant="ghost" size="sm" data-testid="button-login">
+                    <LogIn className="h-4 w-4 mr-2" />
+                    Masuk
+                  </Button>
+                </a>
+                <Link href="/dashboard">
+                  <Button data-testid="button-dashboard">
+                    Jelajahi Platform
+                    <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -382,6 +415,13 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* Chatbot Widget */}
+      <ChatbotWidget 
+        title="Asisten Platform"
+        placeholder="Tanya tentang fitur, produk..."
+        position="bottom-right"
+      />
     </div>
   );
 }
