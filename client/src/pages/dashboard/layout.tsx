@@ -6,6 +6,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, X } from "lucide-react";
+import { ChatbotWidget } from "@/components/chatbot-widget";
+import { DokumenterderChatbot } from "@/components/dokumentender-chatbot";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -84,6 +86,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </main>
         </SidebarInset>
       </div>
+      
+      {/* Chatbots */}
+      <ChatbotWidget 
+        title="Asisten Platform"
+        placeholder="Tanya tentang fitur, produk..."
+        position="bottom-right"
+      />
+      <DokumenterderChatbot position="bottom-left" />
     </SidebarProvider>
   );
 }

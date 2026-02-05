@@ -3,6 +3,12 @@ import { z } from "zod";
 // Export auth models for Replit Auth
 export * from "./models/auth";
 
+// Export chat models for AI chat
+export * from "./models/chat";
+
+// Export payment models
+export * from "./models/payment";
+
 // ============ PLATFORM GENERIK ============
 
 // Business Phases - Fase bisnis dimana Mini Apps dibutuhkan
