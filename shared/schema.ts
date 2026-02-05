@@ -13,6 +13,118 @@ export const domains = [
 
 export type DomainId = typeof domains[number]["id"];
 
+// ============ PRODUCT ECOSYSTEM ============
+
+// Product Categories - 6 kategori utama produk digital
+export const productCategories = [
+  { id: "mini-apps", name: "Mini Apps", description: "Aplikasi web interaktif untuk proses spesifik", icon: "Sparkles", color: "bg-blue-500" },
+  { id: "builders", name: "Builders", description: "Generator dokumen dan konten berbasis AI", icon: "Hammer", color: "bg-violet-500" },
+  { id: "e-courses", name: "E-Courses", description: "Pelatihan online terstruktur", icon: "GraduationCap", color: "bg-emerald-500" },
+  { id: "chatbots", name: "Chatbots", description: "Asisten AI pakar per bidang", icon: "MessageSquare", color: "bg-amber-500" },
+  { id: "analyzers", name: "Analyzers", description: "Tools analisis dan diagnostik", icon: "BarChart2", color: "bg-pink-500" },
+  { id: "e-books", name: "E-Books", description: "Buku digital dan panduan", icon: "BookOpen", color: "bg-cyan-500" },
+] as const;
+
+export type ProductCategoryId = typeof productCategories[number]["id"];
+
+// Builder Clusters - 12 Klaster dari Mega Blueprint
+export const builderClusters = [
+  { id: "content", name: "Konten (Content Creation)", letter: "A", count: 20, icon: "PenTool", domainMapping: ["operasional"] },
+  { id: "document", name: "Dokumen Profesional", letter: "B", count: 20, icon: "FileText", domainMapping: ["legalitas", "operasional"] },
+  { id: "learning", name: "Pembelajaran & Pelatihan", letter: "C", count: 20, icon: "GraduationCap", domainMapping: ["sertifikasi", "operasional"] },
+  { id: "construction", name: "Konstruksi, Proyek & Teknik", letter: "D", count: 20, icon: "Building2", domainMapping: ["tender", "operasional"] },
+  { id: "certification", name: "Sertifikasi & Profesi", letter: "E", count: 15, icon: "Award", domainMapping: ["sertifikasi"] },
+  { id: "compliance", name: "SMAP, ISO, Audit & Compliance", letter: "F", count: 15, icon: "Shield", domainMapping: ["sertifikasi", "operasional"] },
+  { id: "hr", name: "HR, Organisasi & Performa", letter: "G", count: 15, icon: "Users", domainMapping: ["operasional"] },
+  { id: "analytics", name: "Analytics, Checkers & Diagnostic", letter: "H", count: 15, icon: "BarChart2", domainMapping: ["tender", "operasional"] },
+  { id: "chatbot", name: "Chatbot, Agent & Knowledge AI", letter: "I", count: 10, icon: "MessageSquare", domainMapping: ["sertifikasi", "operasional"] },
+  { id: "tools", name: "Mini Apps & Tools", letter: "J", count: 15, icon: "Wrench", domainMapping: ["operasional"] },
+  { id: "marketing", name: "Branding, Marketing & Sales", letter: "K", count: 20, icon: "Megaphone", domainMapping: ["operasional"] },
+  { id: "business", name: "Bisnis, Strategi & Finansial", letter: "L", count: 20, icon: "Briefcase", domainMapping: ["legalitas", "operasional"] },
+] as const;
+
+export type BuilderClusterId = typeof builderClusters[number]["id"];
+
+// Sample Builder Products from Mega Blueprint
+export interface BuilderProduct {
+  id: string;
+  name: string;
+  clusterId: BuilderClusterId;
+  description: string;
+  domainIds: DomainId[];
+  industryIds: string[] | "all";
+  status: "active" | "coming-soon" | "beta";
+  icon: string;
+}
+
+// Sample builders from each cluster
+export const builderProducts: BuilderProduct[] = [
+  // Klaster A - Content
+  { id: "ebook-builder", name: "Ebook Builder", clusterId: "content", description: "Generator ebook profesional", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "BookOpen" },
+  { id: "slide-deck-builder", name: "Slide Deck Builder", clusterId: "content", description: "Pembuat presentasi otomatis", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "Presentation" },
+  { id: "script-video-builder", name: "Script Video Builder", clusterId: "content", description: "Generator naskah video", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "Video" },
+  
+  // Klaster B - Document
+  { id: "sop-builder", name: "SOP Builder", clusterId: "document", description: "Generator Standard Operating Procedure", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "FileText" },
+  { id: "tor-builder", name: "TOR Builder", clusterId: "document", description: "Generator Terms of Reference", domainIds: ["tender"], industryIds: "all", status: "coming-soon", icon: "FileCheck" },
+  { id: "proposal-builder", name: "Proposal Builder", clusterId: "document", description: "Generator proposal proyek", domainIds: ["tender"], industryIds: "all", status: "coming-soon", icon: "FileSignature" },
+  { id: "contract-builder", name: "Contract Builder", clusterId: "document", description: "Generator kontrak kerja", domainIds: ["legalitas"], industryIds: "all", status: "coming-soon", icon: "Handshake" },
+  
+  // Klaster C - Learning
+  { id: "silabus-builder", name: "Silabus Builder", clusterId: "learning", description: "Generator silabus pelatihan", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "ListChecks" },
+  { id: "quiz-builder", name: "Quiz Builder", clusterId: "learning", description: "Generator soal dan quiz", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "HelpCircle" },
+  { id: "bank-soal-builder", name: "Bank Soal Builder", clusterId: "learning", description: "Generator bank soal ujian", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "Database" },
+  
+  // Klaster D - Construction
+  { id: "rab-builder", name: "RAB Builder", clusterId: "construction", description: "Generator Rencana Anggaran Biaya", domainIds: ["tender"], industryIds: ["konstruksi"], status: "coming-soon", icon: "Calculator" },
+  { id: "time-schedule-builder", name: "Time Schedule Builder", clusterId: "construction", description: "Generator jadwal proyek", domainIds: ["operasional"], industryIds: ["konstruksi"], status: "coming-soon", icon: "Calendar" },
+  { id: "daily-report-builder", name: "Daily Report Builder", clusterId: "construction", description: "Generator laporan harian proyek", domainIds: ["operasional"], industryIds: ["konstruksi"], status: "coming-soon", icon: "ClipboardList" },
+  
+  // Klaster E - Certification
+  { id: "uji-kompetensi-builder", name: "Uji Kompetensi Builder", clusterId: "certification", description: "Generator materi uji kompetensi", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "Award" },
+  { id: "portofolio-builder", name: "Portofolio Builder", clusterId: "certification", description: "Generator portofolio kompetensi", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "FolderOpen" },
+  
+  // Klaster F - Compliance
+  { id: "smap-compliance-builder", name: "SMAP Compliance Builder", clusterId: "compliance", description: "Generator dokumen kepatuhan SMAP", domainIds: ["sertifikasi"], industryIds: ["manajemen-iso"], status: "coming-soon", icon: "Shield" },
+  { id: "audit-checklist-builder", name: "Audit Checklist Builder", clusterId: "compliance", description: "Generator checklist audit", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "CheckSquare" },
+  
+  // Klaster G - HR
+  { id: "job-desc-builder", name: "Job Description Builder", clusterId: "hr", description: "Generator deskripsi jabatan", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "UserCheck" },
+  { id: "kpi-builder", name: "KPI Builder", clusterId: "hr", description: "Generator Key Performance Indicator", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "Target" },
+  
+  // Klaster H - Analytics
+  { id: "tender-analyzer", name: "Tender Analyzer", clusterId: "analytics", description: "Analisis kelayakan tender", domainIds: ["tender"], industryIds: "all", status: "coming-soon", icon: "Search" },
+  { id: "gap-analysis-builder", name: "Gap Analysis Builder", clusterId: "analytics", description: "Generator analisis kesenjangan", domainIds: ["sertifikasi"], industryIds: "all", status: "coming-soon", icon: "GitCompare" },
+  
+  // Klaster I - Chatbot
+  { id: "pakar-smap-bot", name: "Pakar SMAP Bot", clusterId: "chatbot", description: "Asisten AI pakar SMAP/ISO 37001", domainIds: ["sertifikasi"], industryIds: ["manajemen-iso"], status: "coming-soon", icon: "Bot" },
+  { id: "pakar-tender-bot", name: "Pakar Tender Bot", clusterId: "chatbot", description: "Asisten AI pakar tender", domainIds: ["tender"], industryIds: "all", status: "coming-soon", icon: "Bot" },
+  
+  // Klaster J - Tools
+  { id: "calculator-builder", name: "Calculator Builder", clusterId: "tools", description: "Generator kalkulator kustom", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "Calculator" },
+  { id: "dashboard-generator", name: "Dashboard Generator", clusterId: "tools", description: "Generator dashboard monitoring", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "LayoutDashboard" },
+  
+  // Klaster K - Marketing
+  { id: "landing-page-builder", name: "Landing Page Builder", clusterId: "marketing", description: "Generator landing page", domainIds: ["operasional"], industryIds: "all", status: "coming-soon", icon: "Globe" },
+  { id: "company-profile-builder", name: "Company Profile Builder", clusterId: "marketing", description: "Generator profil perusahaan", domainIds: ["legalitas"], industryIds: "all", status: "coming-soon", icon: "Building" },
+  
+  // Klaster L - Business
+  { id: "business-plan-builder", name: "Business Plan Builder", clusterId: "business", description: "Generator rencana bisnis", domainIds: ["legalitas"], industryIds: "all", status: "coming-soon", icon: "FileSpreadsheet" },
+  { id: "feasibility-study-builder", name: "Feasibility Study Builder", clusterId: "business", description: "Generator studi kelayakan", domainIds: ["tender"], industryIds: "all", status: "coming-soon", icon: "Search" },
+];
+
+// Platform Statistics
+export interface PlatformStats {
+  totalMiniApps: number;
+  activeMiniApps: number;
+  totalBuilders: number;
+  activeBuilders: number;
+  totalIndustries: number;
+  totalDomains: number;
+  totalClusters: number;
+  potentialProducts: number; // 5 domains x 50 industries x 6 product types
+}
+
 // Industri/Profesi - Sample dari ~50 industri
 export const industries = [
   { id: "manajemen-iso", name: "Manajemen ISO", ministry: "Kementerian Perindustrian", icon: "Shield" },

@@ -22,9 +22,14 @@ import {
   Briefcase,
   Settings,
   Sparkles,
+  Hammer,
+  GraduationCap,
+  MessageSquare,
+  BarChart2,
+  BookOpen,
 } from "lucide-react";
 import type { DashboardStats, Risk, COI, PANCEKScore } from "@shared/schema";
-import { domains, industries, miniAppInstances } from "@shared/schema";
+import { domains, industries, miniAppInstances, productCategories, builderClusters, builderProducts } from "@shared/schema";
 
 const pancekDimensions = [
   { name: "Pencegahan", key: "pencegahan", color: "bg-blue-500" },
@@ -99,11 +104,16 @@ export default function DashboardHome() {
 
   const latestScore = pancekScores?.[0];
 
+  const totalBuilderCount = builderClusters.reduce((acc, c) => acc + c.count, 0);
+  
   const platformStats = {
     totalApps: miniAppInstances.length,
     activeApps: miniAppInstances.filter((a) => a.status === "active").length,
-    industries: new Set(miniAppInstances.map((a) => a.industryId)).size,
+    totalBuilders: totalBuilderCount,
+    industries: industries.length,
     domains: domains.length,
+    productCategories: productCategories.length,
+    potentialProducts: 5 * 50 * 6, // domains × industries × product types
   };
 
   const currentIndustry = industries.find((i) => i.id === "manajemen-iso");
@@ -111,34 +121,34 @@ export default function DashboardHome() {
 
   const statsData = [
     {
-      title: "Total Mini Apps",
-      value: platformStats.totalApps,
-      change: `${platformStats.activeApps} aktif`,
-      icon: Grid3X3,
+      title: "Total Produk",
+      value: platformStats.totalApps + platformStats.totalBuilders,
+      change: `${platformStats.potentialProducts}+ potensial`,
+      icon: Sparkles,
       color: "text-primary",
       bgColor: "bg-primary/10",
     },
     {
-      title: "Industri Tersedia",
-      value: platformStats.industries,
-      change: "Dari 50 target",
-      icon: Building2,
+      title: "Mini Apps",
+      value: platformStats.totalApps,
+      change: `${platformStats.activeApps} aktif`,
+      icon: Grid3X3,
       color: "text-blue-500",
       bgColor: "bg-blue-500/10",
     },
     {
-      title: "Domain",
-      value: platformStats.domains,
-      change: "Domain utama",
-      icon: Award,
+      title: "Builders",
+      value: platformStats.totalBuilders,
+      change: "12 klaster",
+      icon: Hammer,
       color: "text-violet-500",
       bgColor: "bg-violet-500/10",
     },
     {
-      title: "Apps Aktif Anda",
-      value: industryApps.length,
-      change: currentIndustry?.name || "",
-      icon: Sparkles,
+      title: "Industri Target",
+      value: platformStats.industries,
+      change: "Dari 50 target",
+      icon: Building2,
       color: "text-emerald-500",
       bgColor: "bg-emerald-500/10",
     },
@@ -197,6 +207,38 @@ export default function DashboardHome() {
           ))}
         </div>
       )}
+
+      <Card data-testid="card-product-categories">
+        <CardHeader className="pb-2">
+          <CardTitle>Ekosistem Produk Digital</CardTitle>
+          <CardDescription>6 kategori produk × 5 domain × 50 industri</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {productCategories.map((cat) => {
+              const iconMap: Record<string, any> = {
+                Sparkles, Hammer, GraduationCap, MessageSquare, BarChart2, BookOpen
+              };
+              const CatIcon = iconMap[cat.icon] || Sparkles;
+              const count = cat.id === "mini-apps" ? platformStats.totalApps : 
+                           cat.id === "builders" ? platformStats.totalBuilders : 0;
+              return (
+                <Link key={cat.id} href="/dashboard/catalog">
+                  <Card className={`hover-elevate cursor-pointer ${count > 0 ? "" : "opacity-60"}`} data-testid={`card-category-${cat.id}`}>
+                    <CardContent className="p-4 text-center">
+                      <div className={`w-10 h-10 rounded-lg ${cat.color}/10 flex items-center justify-center mx-auto mb-2`}>
+                        <CatIcon className={`w-5 h-5 ${cat.color.replace("bg-", "text-")}`} />
+                      </div>
+                      <p className="font-medium text-sm">{cat.name}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{count > 0 ? `${count} produk` : "Soon"}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
 
       <Card data-testid="card-domain-matrix">
         <CardHeader className="pb-2">

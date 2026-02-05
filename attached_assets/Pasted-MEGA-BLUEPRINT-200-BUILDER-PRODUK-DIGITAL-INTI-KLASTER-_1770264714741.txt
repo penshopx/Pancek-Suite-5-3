@@ -1,0 +1,424 @@
+MEGA BLUEPRINT: 200 BUILDER PRODUK DIGITAL INTI
+🌐 KLASTER A — BUILDER KONTEN (Content Creation) — 20 Builder
+
+Ebook Builder
+
+Mini Ebook Builder
+
+Prompt Ebook Builder
+
+Modul Builder
+
+Handbook Builder
+
+Artikel Builder
+
+Artikel Ilmiah Builder
+
+Resensi Buku Builder
+
+Mindmap Builder
+
+Outline Builder
+
+Script Video Builder
+
+Script Podcast Builder
+
+Voiceover Builder
+
+Microlearning Builder
+
+Slide Deck Builder
+
+Infografik Script Builder
+
+Worksheet Builder
+
+Template Infografik Builder
+
+Komik Edukasi Builder
+
+Carousel Instagram Builder
+
+🏢 KLASTER B — BUILDER DOKUMEN PROFESIONAL — 20 Builder
+
+Document Generator Builder
+
+SOP Builder
+
+SOP Audit Builder
+
+SOP SMAP Builder
+
+TOR Builder
+
+KAK Builder
+
+Proposal Builder
+
+Surat Resmi Builder
+
+Memo Internal Builder
+
+KPI Document Builder
+
+Standard Operating Framework Builder
+
+Procurement Document Builder
+
+Contract Builder
+
+Addendum Builder
+
+MOU Builder
+
+Laporan Proyek Builder
+
+Executive Summary Builder
+
+Project Charter Builder
+
+Project Brief Builder
+
+PMO Reporting Builder
+
+📚 KLASTER C — PEMBELAJARAN & PELATIHAN — 20 Builder
+
+Silabus Builder
+
+RPS Builder
+
+Kurikulum PKB Builder
+
+Modul PKB Builder
+
+LKPD Builder
+
+Quiz Builder
+
+Pre-Test Builder
+
+Post-Test Builder
+
+Bank Soal Builder
+
+Study Plan 30 Hari Builder
+
+Learning Path Builder
+
+Rubrik Penilaian Builder
+
+E-Course Builder
+
+Video Lesson Script Builder
+
+Workshop Builder
+
+Bootcamp Builder
+
+Evaluasi Pelatihan Builder
+
+Training Need Analysis Builder
+
+Study Group Builder
+
+Microclass Builder
+
+🛠 KLASTER D — KONSTRUKSI, PROYEK, & TEKNIK — 20 Builder
+
+RAB Builder
+
+Time Schedule Builder
+
+Project Risk Builder
+
+Quality Plan Builder
+
+Metode Kerja Builder
+
+RKS Builder
+
+Shop Drawing Builder
+
+As-Built Report Builder
+
+Daily Report Builder
+
+Weekly Report Builder
+
+Monthly Report Builder
+
+Work Breakdown Structure Builder
+
+Bill of Quantity Builder
+
+Estimator Builder
+
+Material Specification Builder
+
+HSE (K3) Builder
+
+Green Building Builder
+
+Modular Construction Builder
+
+BIM Info Builder
+
+Precast Builder
+
+📑 KLASTER E — SERTIFIKASI & PROFESI (SKK/SBU) — 15 Builder
+
+Uji Kompetensi Builder
+
+Kisi-kisi Builder
+
+Simulasi Asesor Builder
+
+Portofolio Builder
+
+Bukti Kompetensi Builder
+
+Rekomendasi Asesor Builder
+
+Logbook Builder
+
+Assesment Mandiri Builder
+
+SKA/RKK Builder
+
+Sertifikasi BUJK Builder
+
+GAP Analysis Kompetensi Builder
+
+Learning Gap Builder
+
+Experience Statement Builder
+
+Occupational Profile Builder
+
+Training Record Builder
+
+⚖ KLASTER F — SMAP, ISO, AUDIT & COMPLIANCE — 15 Builder
+
+SMAP Compliance Builder
+
+Risk Corruption Matrix Builder
+
+Control Plan Builder
+
+Audit Checklist Builder
+
+Audit Report Builder
+
+ISO 9001 Builder
+
+ISO 45001 Builder
+
+ISO 37001 Builder
+
+LKPP Compliance Builder
+
+Internal Control Builder
+
+Red Flag Detection Builder
+
+Whistleblowing Process Builder
+
+Integrity Pact Builder
+
+Anti-Bribery Training Builder
+
+Vendor Screening Builder
+
+💼 KLASTER G — HR, ORGANISASI & PERFORMA — 15 Builder
+
+Job Description Builder
+
+SOP HR Builder
+
+KPI Builder
+
+OKR Builder
+
+Penilaian Kinerja Builder
+
+Rekrutmen Builder
+
+Interview Guide Builder
+
+HR Policy Builder
+
+Organisasi Structure Builder
+
+HR Competency Builder
+
+Training Matrix Builder
+
+Payroll Planning Builder
+
+Shift Schedule Builder
+
+Employee Handbook Builder
+
+HR Compliance Builder
+
+🧮 KLASTER H — ANALYTICS, CHECKERS & DIAGNOSTIC — 15 Builder
+
+Tender Analyzer
+
+Dokumen Analyzer
+
+Risiko Analyzer
+
+Kelayakan Proyek Analyzer
+
+Supplier Analyzer
+
+Proposal Scoring Builder
+
+Gap Analysis Builder
+
+Contract Risk Analyzer
+
+Financial Health Analyzer
+
+Cashflow Analyzer
+
+Material Cost Fluctuation Builder
+
+Root Cause Analysis Builder
+
+SWOT Analyzer Builder
+
+Decision Tree Builder
+
+Prioritization Matrix Builder
+
+🤖 KLASTER I — CHATBOT, AGENT & KNOWLEDGE AI — 10 Builder
+
+Pakar SMAP Bot Builder
+
+Pakar Tender Bot Builder
+
+Pakar Proyek Bot Builder
+
+Pakar SKK Bot Builder
+
+Pakar HSE Bot Builder
+
+Pakar Keuangan Proyek Bot Builder
+
+Multi-Agent Builder
+
+Advisor Bot Builder
+
+Knowledge Base Builder
+
+Tutor Bot Builder
+
+🔧 KLASTER J — MINI APPS & TOOLS — 15 Builder
+
+Calculator Builder
+
+Precast Calculator
+
+S-Curve Generator
+
+Cashflow Generator
+
+Dashboard Generator
+
+Time Tracker Builder
+
+Reminder Builder
+
+Data Collection Form Builder
+
+Checklist App Builder
+
+Inventory Tools Builder
+
+Waste Management App Builder
+
+EMR (Equipment Maintenance Record) Builder
+
+Fleet Log Builder
+
+Material Tracking Builder
+
+On-Site Issue Tracker Builder
+
+🎨 KLASTER K — BRANDING, MARKETING & SALES — 20 Builder
+
+Copywriting Builder
+
+Landing Page Builder
+
+Lead Magnet Builder
+
+Sales Letter Builder
+
+WA Funnel Builder
+
+Email Marketing Builder
+
+Iklan Marketplace Builder
+
+Sales Pitch Builder
+
+Brand Story Builder
+
+USP Builder
+
+Positioning Builder
+
+Persona Builder
+
+Marketing Strategy Builder
+
+Viral Content Builder
+
+CTA Builder
+
+Press Release Builder
+
+Company Profile Builder
+
+Testimoni Builder
+
+Ads Creative Builder
+
+Social Calendar Builder
+
+💰 KLASTER L — BISNIS, STRATEGI & FINANSIAL — 20 Builder
+
+Business Plan Builder
+
+Feasibility Study Builder
+
+Market Research Builder
+
+Pitch Deck Builder
+
+Strategic Roadmap Builder
+
+Expansion Strategy Builder
+
+Productization Builder
+
+Monetization Strategy Builder
+
+Cost-Benefit Analysis Builder
+
+Financial Model Builder
+
+Investment Proposal Builder
+
+Digital Transformation Blueprint Builder
+
+SOP Bisnis Builder
+
+Franchise System Builder
+
+Licensing Model Builder

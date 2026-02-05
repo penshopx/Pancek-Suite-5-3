@@ -53,6 +53,11 @@ Kesehatan  │  (soon)  │  (soon)  │  (soon)    │ (soon) │   (soon)    �
 The system serves Indonesian companies across all industries, with all user-facing content in Bahasa Indonesia.
 
 ## Recent Changes (February 2026)
+- Expanded to full Product Ecosystem with 6 product categories
+- Added 200+ Builder products across 12 clusters (Mega Blueprint)
+- Product Categories: Mini Apps, Builders, E-Courses, Chatbots, Analyzers, E-Books
+- 12 Builder Clusters: Content, Document, Learning, Construction, Certification, Compliance, HR, Analytics, Chatbot, Tools, Marketing, Business
+- Platform now supports 5 domains × 50 industries × 6 product types = 1,500+ potential products
 - Added 4 new Siap Audit SMAP modules for audit readiness tracking
 - Siap Dokumen SMAP: Document management with ISO 37001 clause reference
 - Siap Internal Audit SMAP: Internal audit planning, findings, and corrective action tracking
