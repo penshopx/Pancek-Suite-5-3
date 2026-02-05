@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Export auth models for Replit Auth
+export * from "./models/auth";
+
 // ============ PLATFORM GENERIK ============
 
 // Business Phases - Fase bisnis dimana Mini Apps dibutuhkan
